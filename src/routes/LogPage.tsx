@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { evaluateAchievements } from '../achievements/index.ts'
 import {
   ExerciseChips,
+  ExerciseGuideLink,
+  ExerciseGuideSheet,
   ExerciseSheet,
   InstallBanner,
   WhatsNewBanner,
@@ -44,6 +46,8 @@ export function LogPage() {
   const todayEntries = useTodayEntries(selected?.id)
   const todayTotal = todayEntries.reduce((sum, e) => sum + e.amount, 0)
   const [sheet, setSheet] = useState<SheetState>({ mode: 'closed' })
+  const [guideOpen, setGuideOpen] = useState(false)
+  const guide = selected?.builtin ?? null
 
   // Enter on a physical keyboard submits; the ref avoids a hook ordering cycle.
   const submitRef = useRef<() => void>(() => {})
@@ -116,6 +120,13 @@ export function LogPage() {
           onEdit={(exercise) => setSheet({ mode: 'edit', exercise })}
           onAdd={() => setSheet({ mode: 'add' })}
         />
+        {guide && (
+          <ExerciseGuideLink
+            exercise={guide}
+            onClick={() => setGuideOpen(true)}
+            className="mt-1"
+          />
+        )}
       </Gutter>
 
       <div className="flex flex-1 flex-col items-center justify-center px-5">
@@ -154,6 +165,11 @@ export function LogPage() {
         onSave={saveSheet}
         onArchive={sheet.mode === 'edit' ? archive : undefined}
         onClose={() => setSheet({ mode: 'closed' })}
+      />
+      <ExerciseGuideSheet
+        exercise={guide}
+        open={guideOpen && guide !== null}
+        onClose={() => setGuideOpen(false)}
       />
     </Screen>
   )

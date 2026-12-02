@@ -44,6 +44,93 @@ export const de: Messages = {
     plank: 'Plank',
   },
 
+  guide: {
+    steps: 'Schritte',
+    counts: 'Was zählt',
+    tips: 'Tipps zur Ausführung',
+    easier: 'Zu schwer?',
+    done: 'Alles klar',
+    exercises: {
+      pushups: {
+        title: 'So gehen Liegestütze',
+        summary:
+          'Brust, Schultern und Trizeps, dein Rumpf hält dich dabei gerade.',
+        steps: [
+          'Setz die Hände etwas weiter als schulterbreit auf den Boden.',
+          'Geh mit den Füßen nach hinten, bis dein Körper eine gerade Linie von Kopf bis Ferse bildet.',
+          'Beug die Ellbogen und senk die Brust, bis sie eine Faust über dem Boden ist. Die Ellbogen zeigen schräg nach hinten (etwa 45°), nicht zur Seite.',
+          'Drück dich vom Boden weg, bis die Arme wieder gestreckt sind.',
+        ],
+        counts:
+          'Eine Wiederholung: Brust runter bis eine Faust über dem Boden, dann Arme wieder gestreckt.',
+        tips: [
+          'Spann Bauch und Po an, damit die Hüfte weder durchhängt noch nach oben geht.',
+          'Schau auf den Boden kurz vor deinen Händen, so bleibt der Nacken gerade.',
+          'Beim Senken einatmen, beim Hochdrücken ausatmen.',
+        ],
+        easier:
+          'Knie auf den Boden, oder die Hände auf eine Bank oder an die Wand.',
+      },
+      squats: {
+        title: 'So gehen Kniebeugen',
+        summary: 'Oberschenkel und Po, Rücken und Rumpf halten dich aufrecht.',
+        steps: [
+          'Stell dich schulterbreit hin, die Fußspitzen leicht nach außen.',
+          'Schieb die Hüfte nach hinten und beug die Knie, als würdest du dich auf einen Stuhl hinter dir setzen.',
+          'Geh runter, bis die Oberschenkel waagerecht sind, Brust raus, Fersen am Boden.',
+          'Drück dich über den ganzen Fuß wieder in den Stand.',
+        ],
+        counts:
+          'Eine Wiederholung: Oberschenkel mindestens waagerecht, dann aufrecht stehen.',
+        tips: [
+          'Die Knie zeigen in dieselbe Richtung wie die Zehen und knicken nicht nach innen.',
+          'Das Gewicht bleibt über der Fußmitte, damit die Fersen unten bleiben.',
+          'Streck die Arme nach vorn, wenn es dir beim Gleichgewicht hilft.',
+        ],
+        easier: 'Setz dich auf einen Stuhl oder eine Bank und steh wieder auf.',
+      },
+      pullups: {
+        title: 'So gehen Klimmzüge',
+        summary:
+          'Rücken, Schultern und Arme: Du ziehst dein ganzes Körpergewicht.',
+        steps: [
+          'Greif die Stange im Obergriff, die Hände etwas weiter als schulterbreit.',
+          'Häng mit gestreckten Armen und zieh die Schultern nach unten, weg von den Ohren.',
+          'Zieh die Ellbogen Richtung Rippen, bis das Kinn über der Stange ist.',
+          'Lass dich langsam ab, bis die Arme wieder gestreckt sind.',
+        ],
+        counts:
+          'Eine Wiederholung: von gestreckten Armen bis das Kinn über der Stange ist.',
+        tips: [
+          'Nicht schwingen oder strampeln: Beine ruhig, Bauch fest.',
+          'Zieh die Brust zur Stange, nicht das Kinn.',
+          'Langsames Ablassen baut auch Kraft auf, also nicht einfach fallen lassen.',
+        ],
+        easier:
+          'Häng ein Widerstandsband über die Stange, das dich trägt, oder spring hoch und lass dich langsam ab.',
+      },
+      plank: {
+        title: 'So geht der Plank',
+        summary:
+          'Der ganze Rumpf, ruhig gehalten: Bauch, Rücken, Schultern und Po.',
+        steps: [
+          'Leg die Unterarme auf den Boden, die Ellbogen genau unter den Schultern.',
+          'Geh mit den Füßen nach hinten, die Zehen auf dem Boden.',
+          'Heb den Körper zu einer geraden Linie von Kopf bis Ferse.',
+          'Halten: Bauch und Po anspannen und weiteratmen.',
+        ],
+        counts:
+          'Die Zeit zählt, solange dein Körper eine gerade Linie bildet. Hör auf, wenn die Hüfte durchhängt.',
+        tips: [
+          'Die Hüfte bleibt auf einer Linie: nicht durchhängen, nicht nach oben schieben.',
+          'Drück die Unterarme in den Boden, damit der obere Rücken nicht einsinkt.',
+          'Schau zwischen deine Hände, so bleibt der Nacken lang.',
+        ],
+        easier: 'Leg die Knie ab und halt die Linie von Kopf bis Knie gerade.',
+      },
+    },
+  },
+
   log: {
     title: 'Loggen',
     addExerciseHint: 'Füge eine Übung hinzu, um loszulegen.',

@@ -214,3 +214,11 @@ export const ZapIcon = createIcon(
   <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />,
   2,
 )
+
+/** A play triangle in a circle: opens an animated how-to. */
+export const PlayCircleIcon = createIcon(
+  <>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M10 8.8v6.4l5.2-3.2z" fill="currentColor" />
+  </>,
+)

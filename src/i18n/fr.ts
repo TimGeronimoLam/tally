@@ -44,6 +44,94 @@ export const fr: Messages = {
     plank: 'Planche',
   },
 
+  guide: {
+    steps: 'Étapes',
+    counts: 'Ce qui compte',
+    tips: 'Conseils de forme',
+    easier: 'Trop dur ?',
+    done: "C'est noté",
+    exercises: {
+      pushups: {
+        title: 'Bien faire des pompes',
+        summary:
+          'Pectoraux, épaules et triceps, avec la sangle abdominale qui te garde droit.',
+        steps: [
+          'Pose les mains au sol, un peu plus écartées que les épaules.',
+          "Recule les pieds jusqu'à ce que ton corps forme une ligne droite de la tête aux talons.",
+          "Plie les coudes et descends la poitrine jusqu'à un poing du sol. Les coudes partent vers l'arrière à environ 45°, pas sur les côtés.",
+          "Repousse le sol jusqu'à avoir les bras tendus.",
+        ],
+        counts:
+          'Une répétition : poitrine à un poing du sol, puis bras de nouveau tendus.',
+        tips: [
+          "Serre abdos et fessiers pour que les hanches ne s'affaissent pas et ne remontent pas.",
+          "Regarde le sol juste devant tes mains pour garder la nuque dans l'alignement.",
+          'Inspire en descendant, expire en remontant.',
+        ],
+        easier:
+          'Pose les genoux au sol, ou les mains sur un banc ou contre un mur.',
+      },
+      squats: {
+        title: 'Bien faire des squats',
+        summary:
+          'Cuisses et fessiers, avec le dos et la sangle abdominale qui te gardent droit.',
+        steps: [
+          "Tiens-toi debout, pieds écartés à la largeur des épaules, pointes légèrement vers l'extérieur.",
+          "Pousse les hanches vers l'arrière et plie les genoux, comme pour t'asseoir sur une chaise derrière toi.",
+          "Descends jusqu'à ce que les cuisses soient parallèles au sol, buste droit, talons au sol.",
+          'Pousse sur tout le pied pour te relever bien droit.',
+        ],
+        counts:
+          'Une répétition : cuisses au moins parallèles au sol, puis debout bien droit.',
+        tips: [
+          "Les genoux suivent la direction des orteils, sans rentrer vers l'intérieur.",
+          'Garde ton poids au milieu des pieds pour que les talons restent au sol.',
+          "Tends les bras devant toi si ça t'aide à garder l'équilibre.",
+        ],
+        easier: 'Assieds-toi sur une chaise ou un banc et relève-toi.',
+      },
+      pullups: {
+        title: 'Bien faire des tractions',
+        summary: 'Dos, épaules et bras : tu tires tout le poids de ton corps.',
+        steps: [
+          'Attrape la barre en pronation, mains un peu plus écartées que les épaules.',
+          'Suspends-toi bras tendus et abaisse les épaules, loin des oreilles.',
+          "Tire les coudes vers les côtes jusqu'à ce que le menton passe au-dessus de la barre.",
+          "Redescends lentement jusqu'à avoir les bras tendus.",
+        ],
+        counts:
+          'Une répétition : des bras tendus au menton au-dessus de la barre.',
+        tips: [
+          'Pas de balancement ni de coups de jambes : jambes immobiles, abdos serrés.',
+          'Monte la poitrine vers la barre, pas le menton.',
+          'Redescendre lentement renforce aussi, alors ne te laisse pas tomber.',
+        ],
+        easier:
+          "Passe un élastique de musculation sur la barre pour t'alléger, ou saute en haut et redescends lentement.",
+      },
+      plank: {
+        title: 'Bien tenir la planche',
+        summary:
+          'Toute la sangle abdominale, en statique : abdos, dos, épaules et fessiers.',
+        steps: [
+          'Pose les avant-bras au sol, les coudes juste sous les épaules.',
+          'Recule les pieds, orteils au sol.',
+          'Soulève le corps pour former une ligne droite de la tête aux talons.',
+          'Tiens la position : abdos et fessiers serrés, et continue de respirer.',
+        ],
+        counts:
+          "Le temps compte tant que ton corps reste bien droit. Arrête quand les hanches commencent à s'affaisser.",
+        tips: [
+          'Garde les hanches alignées : ni affaissées, ni remontées vers le plafond.',
+          "Repousse le sol avec les avant-bras pour que le haut du dos ne s'enfonce pas.",
+          'Regarde le sol entre tes mains pour garder la nuque longue.',
+        ],
+        easier:
+          'Pose les genoux au sol en gardant une ligne droite de la tête aux genoux.',
+      },
+    },
+  },
+
   log: {
     title: 'Journal',
     addExerciseHint: 'Ajoute un exercice pour commencer.',

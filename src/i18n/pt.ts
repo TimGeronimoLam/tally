@@ -44,6 +44,92 @@ export const pt: Messages = {
     plank: 'Prancha',
   },
 
+  guide: {
+    steps: 'Passos',
+    counts: 'O que conta',
+    tips: 'Dicas de técnica',
+    easier: 'Difícil demais?',
+    done: 'Percebi',
+    exercises: {
+      pushups: {
+        title: 'Como fazer flexões',
+        summary: 'Peito, ombros e tríceps, com o core a manter-te direito.',
+        steps: [
+          'Apoia as mãos no chão, um pouco mais afastadas do que os ombros.',
+          'Leva os pés para trás até o corpo formar uma linha reta da cabeça aos calcanhares.',
+          'Dobra os cotovelos e desce o peito até um punho do chão. Os cotovelos vão para trás, a cerca de 45°, não para os lados.',
+          'Empurra o chão até voltares a ter os braços esticados.',
+        ],
+        counts:
+          'Uma repetição: peito a um punho do chão e braços de novo esticados.',
+        tips: [
+          'Contrai o abdómen e os glúteos para a anca não descair nem subir.',
+          'Olha para o chão um pouco à frente das mãos para manter o pescoço alinhado.',
+          'Inspira a descer, expira a subir.',
+        ],
+        easier:
+          'Apoia os joelhos no chão, ou as mãos num banco ou numa parede.',
+      },
+      squats: {
+        title: 'Como fazer agachamentos',
+        summary: 'Coxas e glúteos, com as costas e o core a manter-te direito.',
+        steps: [
+          'Fica de pé com os pés à largura dos ombros e as pontas um pouco para fora.',
+          'Leva a anca para trás e dobra os joelhos, como se te sentasses numa cadeira atrás de ti.',
+          'Desce até as coxas ficarem paralelas ao chão, peito para cima e calcanhares no chão.',
+          'Empurra com o pé todo para voltares a ficar bem direito.',
+        ],
+        counts:
+          'Uma repetição: coxas pelo menos paralelas ao chão e de volta de pé.',
+        tips: [
+          'Os joelhos apontam na mesma direção que os pés, sem caírem para dentro.',
+          'Mantém o peso no meio do pé para os calcanhares não levantarem.',
+          'Estica os braços para a frente se te ajudar no equilíbrio.',
+        ],
+        easier: 'Senta-te numa cadeira ou num banco e volta a levantar-te.',
+      },
+      pullups: {
+        title: 'Como fazer elevações',
+        summary: 'Costas, ombros e braços: puxas todo o teu peso.',
+        steps: [
+          'Agarra a barra com as palmas para a frente, as mãos um pouco mais afastadas do que os ombros.',
+          'Fica pendurado com os braços esticados e baixa os ombros, longe das orelhas.',
+          'Puxa os cotovelos em direção às costelas até o queixo passar a barra.',
+          'Desce devagar até os braços ficarem esticados.',
+        ],
+        counts:
+          'Uma repetição: de braços esticados até ao queixo acima da barra.',
+        tips: [
+          'Sem balanço nem pontapés: pernas paradas e abdómen firme.',
+          'Sobe com o peito em direção à barra, não com o queixo.',
+          'Descer devagar também dá força, por isso não te deixes cair.',
+        ],
+        easier:
+          'Passa uma banda elástica pela barra para te aliviar o peso, ou salta para cima e desce devagar.',
+      },
+      plank: {
+        title: 'Como fazer a prancha',
+        summary:
+          'Todo o core, em isometria: abdómen, costas, ombros e glúteos.',
+        steps: [
+          'Apoia os antebraços no chão, com os cotovelos mesmo debaixo dos ombros.',
+          'Leva os pés para trás, com as pontas no chão.',
+          'Levanta o corpo até formar uma linha reta da cabeça aos calcanhares.',
+          'Aguenta: contrai o abdómen e os glúteos e continua a respirar.',
+        ],
+        counts:
+          'O tempo conta enquanto o corpo estiver em linha reta. Para quando a anca começar a descair.',
+        tips: [
+          'Mantém a anca alinhada: nem descaída nem levantada em direção ao teto.',
+          'Empurra o chão com os antebraços para a parte de cima das costas não afundar.',
+          'Olha para o chão entre as mãos para manter o pescoço comprido.',
+        ],
+        easier:
+          'Apoia os joelhos, mantendo uma linha reta da cabeça aos joelhos.',
+      },
+    },
+  },
+
   log: {
     title: 'Registo',
     addExerciseHint: 'Adiciona um exercício para começar.',

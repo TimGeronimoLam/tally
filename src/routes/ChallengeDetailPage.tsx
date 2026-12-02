@@ -16,7 +16,12 @@ import {
   useChallengeSummary,
   useLeaderboard,
 } from '../challenges/index.ts'
-import { InviteCodeCard, LeaderboardList } from '../components/app/index.ts'
+import {
+  ExerciseGuideCard,
+  ExerciseGuideSheet,
+  InviteCodeCard,
+  LeaderboardList,
+} from '../components/app/index.ts'
 import {
   Button,
   ButtonLink,
@@ -50,6 +55,7 @@ export function ChallengeDetailPage() {
     null,
   )
   const [busy, setBusy] = useState(false)
+  const [guideOpen, setGuideOpen] = useState(false)
   const pullRefresh = userId
     ? () => Promise.all([refresh(), board.refresh()])
     : undefined
@@ -251,6 +257,15 @@ export function ChallengeDetailPage() {
         />
       </Gutter>
 
+      {c.exerciseBuiltin && (
+        <Gutter className="pt-5">
+          <ExerciseGuideCard
+            exercise={c.exerciseBuiltin}
+            onClick={() => setGuideOpen(true)}
+          />
+        </Gutter>
+      )}
+
       <Gutter className="pt-5">
         <InviteCodeCard code={c.inviteCode} challengeName={c.name} />
       </Gutter>
@@ -310,6 +325,11 @@ export function ChallengeDetailPage() {
         </Gutter>
       )}
 
+      <ExerciseGuideSheet
+        exercise={c.exerciseBuiltin}
+        open={guideOpen}
+        onClose={() => setGuideOpen(false)}
+      />
       <ConfirmSheet
         open={confirm === 'end'}
         title={t.challengeDetail.endTitle}

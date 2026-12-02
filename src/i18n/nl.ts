@@ -44,6 +44,92 @@ export const nl: Messages = {
     plank: 'Plank',
   },
 
+  guide: {
+    steps: 'Stappen',
+    counts: 'Wat telt',
+    tips: 'Tips voor je houding',
+    easier: 'Te zwaar?',
+    done: 'Begrepen',
+    exercises: {
+      pushups: {
+        title: 'Zo doe je push-ups',
+        summary: 'Borst, schouders en triceps, terwijl je romp je recht houdt.',
+        steps: [
+          'Zet je handen iets breder dan je schouders op de grond.',
+          'Zet je voeten naar achteren tot je lichaam één rechte lijn is van hoofd tot hielen.',
+          'Buig je ellebogen en laat je borst zakken tot een vuist boven de grond. Je ellebogen wijzen schuin naar achteren (ongeveer 45°), niet opzij.',
+          'Duw de grond weg tot je armen weer gestrekt zijn.',
+        ],
+        counts:
+          'Eén herhaling: borst tot een vuist boven de grond, dan armen weer gestrekt.',
+        tips: [
+          'Span je buik en billen aan, zodat je heupen niet doorzakken en niet omhoog gaan.',
+          'Kijk naar de grond net voor je handen, zo blijft je nek in lijn.',
+          'Adem in op weg naar beneden, adem uit op weg omhoog.',
+        ],
+        easier:
+          'Zet je knieën op de grond, of je handen op een bank of tegen een muur.',
+      },
+      squats: {
+        title: 'Zo doe je squats',
+        summary:
+          'Bovenbenen en billen, terwijl je rug en romp je rechtop houden.',
+        steps: [
+          'Sta met je voeten op schouderbreedte, tenen iets naar buiten.',
+          'Duw je heupen naar achteren en buig je knieën, alsof je op een stoel achter je gaat zitten.',
+          'Zak tot je bovenbenen horizontaal zijn, borst omhoog en hielen op de grond.',
+          'Duw met je hele voet weer omhoog tot je rechtop staat.',
+        ],
+        counts:
+          'Eén herhaling: bovenbenen minstens horizontaal, dan weer rechtop staan.',
+        tips: [
+          'Je knieën wijzen dezelfde kant op als je tenen en knikken niet naar binnen.',
+          'Houd je gewicht boven het midden van je voeten, zodat je hielen op de grond blijven.',
+          'Strek je armen naar voren als dat helpt met je evenwicht.',
+        ],
+        easier: 'Ga op een stoel of bank zitten en sta weer op.',
+      },
+      pullups: {
+        title: 'Zo doe je pull-ups',
+        summary:
+          'Rug, schouders en armen: je trekt je hele lichaamsgewicht op.',
+        steps: [
+          'Pak de stang met je handpalmen van je af, handen iets breder dan je schouders.',
+          'Hang met gestrekte armen en trek je schouders omlaag, weg van je oren.',
+          'Trek je ellebogen naar je ribben tot je kin boven de stang is.',
+          'Laat je langzaam zakken tot je armen weer gestrekt zijn.',
+        ],
+        counts: 'Eén herhaling: van gestrekte armen tot je kin boven de stang.',
+        tips: [
+          'Niet zwaaien of trappen: benen stil, buik aangespannen.',
+          'Trek je borst naar de stang, niet je kin.',
+          'Langzaam zakken bouwt ook kracht op, dus laat je niet vallen.',
+        ],
+        easier:
+          'Hang een weerstandsband over de stang die je wat gewicht afneemt, of spring omhoog en laat je langzaam zakken.',
+      },
+      plank: {
+        title: 'Zo houd je een plank',
+        summary: 'Je hele romp, stil gehouden: buik, rug, schouders en billen.',
+        steps: [
+          'Leg je onderarmen op de grond, ellebogen recht onder je schouders.',
+          'Zet je voeten naar achteren, tenen op de grond.',
+          'Til je lichaam op tot één rechte lijn van hoofd tot hielen.',
+          'Vasthouden: buik en billen aanspannen en blijven ademen.',
+        ],
+        counts:
+          'De tijd telt zolang je lichaam recht blijft. Stop als je heupen gaan doorzakken.',
+        tips: [
+          'Houd je heupen in lijn: niet doorgezakt, niet omhoog naar het plafond.',
+          'Duw de grond weg met je onderarmen, zodat je bovenrug niet inzakt.',
+          'Kijk naar de grond tussen je handen, zo blijft je nek lang.',
+        ],
+        easier:
+          'Leg je knieën op de grond en houd een rechte lijn van hoofd tot knieën.',
+      },
+    },
+  },
+
   log: {
     title: 'Loggen',
     addExerciseHint: 'Voeg een oefening toe om te beginnen.',

@@ -66,6 +66,97 @@ export const en = {
     plank: 'Plank',
   },
 
+  /**
+   * How-to for each built-in exercise (ExerciseGuideSheet). `counts` is
+   * the standard a rep has to meet, so a challenge counts the same for all.
+   */
+  guide: {
+    steps: 'Steps',
+    counts: 'What counts',
+    tips: 'Form tips',
+    easier: 'Too hard?',
+    done: 'Got it',
+    exercises: {
+      pushups: {
+        title: 'How to do pushups',
+        summary:
+          'Chest, shoulders and the backs of your arms, with your core holding you straight.',
+        steps: [
+          'Put your hands on the floor a little wider than your shoulders.',
+          'Step your feet back until your body makes one straight line from head to heels.',
+          'Bend your elbows and lower your chest until it is a fist above the floor. Elbows point back at about 45°, not out to the sides.',
+          'Push the floor away until your arms are straight again.',
+        ],
+        counts:
+          'One rep: chest down to a fist above the floor, then arms straight again.',
+        tips: [
+          'Tense your stomach and glutes so your hips neither sag nor stick up.',
+          'Look at the floor just ahead of your hands to keep your neck in line.',
+          'Breathe in on the way down, out on the way up.',
+        ],
+        easier:
+          'Put your knees on the floor, or your hands on a bench or against a wall.',
+      },
+      squats: {
+        title: 'How to squat',
+        summary:
+          'Thighs and glutes, with your back and core keeping you upright.',
+        steps: [
+          'Stand with your feet shoulder-width apart, toes turned out a little.',
+          'Push your hips back and bend your knees, as if sitting down on a chair behind you.',
+          'Go down until your thighs are level with the floor, chest up and heels down.',
+          'Push through your whole foot to stand up tall again.',
+        ],
+        counts:
+          'One rep: thighs at least level with the floor, then standing straight.',
+        tips: [
+          "Keep your knees pointing the same way as your toes; don't let them cave in.",
+          'Keep your weight over the middle of your feet so your heels stay down.',
+          'Reach your arms forward if it helps you balance.',
+        ],
+        easier: 'Sit down onto a chair or bench and stand back up.',
+      },
+      pullups: {
+        title: 'How to do pull-ups',
+        summary: 'Back, shoulders and arms, pulling your whole body weight.',
+        steps: [
+          'Grab the bar with your palms facing away, hands a little wider than your shoulders.',
+          'Hang with straight arms and pull your shoulders down, away from your ears.',
+          'Pull your elbows down towards your ribs until your chin is over the bar.',
+          'Lower yourself slowly until your arms are straight again.',
+        ],
+        counts: 'One rep: from straight arms to chin over the bar.',
+        tips: [
+          "Don't swing or kick; keep your legs still and your stomach tight.",
+          'Lead with your chest, not your chin.',
+          "Lowering slowly builds strength too, so don't just drop.",
+        ],
+        easier:
+          'Loop a resistance band over the bar to take some of your weight, or jump up and lower yourself slowly.',
+      },
+      plank: {
+        title: 'How to hold a plank',
+        summary:
+          'Your whole core, held still: stomach, back, shoulders and glutes.',
+        steps: [
+          'Put your forearms on the floor with your elbows right under your shoulders.',
+          'Step your feet back, toes on the floor.',
+          'Lift your body into one straight line from head to heels.',
+          'Hold it: tense your stomach and glutes and keep breathing.',
+        ],
+        counts:
+          'Time counts while your body stays in a straight line. Stop when your hips start to sag.',
+        tips: [
+          'Keep your hips level: not sagging, not raised towards the ceiling.',
+          "Press the floor away with your forearms so your upper back doesn't sink.",
+          'Look at the floor between your hands to keep your neck long.',
+        ],
+        easier:
+          'Rest your knees on the floor, keeping a straight line from head to knees.',
+      },
+    },
+  },
+
   log: {
     title: 'Log',
     addExerciseHint: 'Add an exercise to start logging.',

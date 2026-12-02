@@ -9,6 +9,10 @@ import {
   type ChallengePreview,
 } from '../challenges/index.ts'
 import {
+  ExerciseGuideLink,
+  ExerciseGuideSheet,
+} from '../components/app/index.ts'
+import {
   Button,
   ButtonLink,
   Card,
@@ -49,6 +53,7 @@ export function JoinPage() {
   const [preview, setPreview] = useState<Preview>({ state: 'loading' })
   const [nameInput, setNameInput] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
+  const [guideOpen, setGuideOpen] = useState(false)
   // iOS never routes a link into an installed web app: it opens in Safari,
   // whose storage the home-screen app does not share. Joining here would
   // land the membership on a Safari-only account, so point at the code.
@@ -182,6 +187,13 @@ export function JoinPage() {
               <p className="text-[13px] leading-relaxed text-muted">
                 {t.join.everySetCounts(challengeExerciseName(challenge, t))}
               </p>
+              {challenge.exerciseBuiltin && (
+                <ExerciseGuideLink
+                  exercise={challenge.exerciseBuiltin}
+                  onClick={() => setGuideOpen(true)}
+                  className="self-start"
+                />
+              )}
             </div>
 
             <TextField
@@ -226,6 +238,13 @@ export function JoinPage() {
           </form>
         )}
       </Gutter>
+      <ExerciseGuideSheet
+        exercise={
+          preview.state === 'ready' ? preview.challenge.exerciseBuiltin : null
+        }
+        open={guideOpen}
+        onClose={() => setGuideOpen(false)}
+      />
     </Screen>
   )
 }

@@ -44,6 +44,91 @@ export const it: Messages = {
     plank: 'Plank',
   },
 
+  guide: {
+    steps: 'Passaggi',
+    counts: 'Cosa conta',
+    tips: 'Consigli di tecnica',
+    easier: 'Troppo difficile?',
+    done: 'Ho capito',
+    exercises: {
+      pushups: {
+        title: 'Come fare i piegamenti',
+        summary: 'Petto, spalle e tricipiti, con il core che ti tiene dritto.',
+        steps: [
+          "Appoggia le mani a terra, un po' più larghe delle spalle.",
+          'Porta i piedi indietro finché il corpo forma una linea dritta dalla testa ai talloni.',
+          'Piega i gomiti e abbassa il petto fino a un pugno da terra. I gomiti vanno indietro a circa 45°, non di lato.',
+          'Spingi via il pavimento fino a tornare a braccia tese.',
+        ],
+        counts:
+          'Una ripetizione: petto a un pugno da terra, poi di nuovo braccia tese.',
+        tips: [
+          'Contrai addominali e glutei così i fianchi non cedono e non salgono.',
+          'Guarda il pavimento poco davanti alle mani per tenere il collo in linea.',
+          'Inspira scendendo, espira salendo.',
+        ],
+        easier:
+          'Appoggia le ginocchia a terra, o le mani su una panca o contro un muro.',
+      },
+      squats: {
+        title: 'Come fare lo squat',
+        summary: 'Cosce e glutei, con schiena e core che ti tengono dritto.',
+        steps: [
+          'In piedi con i piedi alla larghezza delle spalle, punte leggermente in fuori.',
+          'Spingi i fianchi indietro e piega le ginocchia, come per sederti su una sedia dietro di te.',
+          'Scendi finché le cosce sono parallele al pavimento, petto in alto e talloni a terra.',
+          'Spingi con tutto il piede per tornare dritto in piedi.',
+        ],
+        counts:
+          'Una ripetizione: cosce almeno parallele al pavimento, poi di nuovo in piedi.',
+        tips: [
+          "Le ginocchia seguono la direzione delle punte dei piedi, senza cedere verso l'interno.",
+          'Tieni il peso al centro del piede così i talloni restano a terra.',
+          'Allunga le braccia in avanti se ti aiuta a stare in equilibrio.',
+        ],
+        easier: 'Siediti su una sedia o una panca e rialzati.',
+      },
+      pullups: {
+        title: 'Come fare le trazioni',
+        summary: 'Schiena, spalle e braccia: sollevi tutto il tuo peso.',
+        steps: [
+          "Afferra la sbarra con i palmi rivolti in avanti, mani un po' più larghe delle spalle.",
+          'Resta appeso a braccia tese e abbassa le spalle, lontano dalle orecchie.',
+          'Tira i gomiti verso le costole finché il mento supera la sbarra.',
+          'Scendi lentamente fino a tornare a braccia tese.',
+        ],
+        counts: 'Una ripetizione: da braccia tese a mento sopra la sbarra.',
+        tips: [
+          'Niente slanci o calci: gambe ferme e addominali contratti.',
+          'Porta il petto verso la sbarra, non il mento.',
+          'Anche scendere lentamente costruisce forza, quindi non lasciarti cadere.',
+        ],
+        easier:
+          'Aggancia un elastico alla sbarra per alleggerirti, oppure salta su e scendi lentamente.',
+      },
+      plank: {
+        title: 'Come fare il plank',
+        summary:
+          'Tutto il core, in tenuta: addominali, schiena, spalle e glutei.',
+        steps: [
+          'Appoggia gli avambracci a terra, gomiti proprio sotto le spalle.',
+          'Porta i piedi indietro, punte a terra.',
+          'Solleva il corpo in una linea dritta dalla testa ai talloni.',
+          'Tieni la posizione: addominali e glutei contratti, e continua a respirare.',
+        ],
+        counts:
+          'Il tempo conta finché il corpo resta dritto. Fermati quando i fianchi iniziano a cedere.',
+        tips: [
+          'Tieni i fianchi in linea: né cadenti né alzati verso il soffitto.',
+          'Spingi il pavimento con gli avambracci così la parte alta della schiena non affonda.',
+          'Guarda il pavimento tra le mani per tenere il collo lungo.',
+        ],
+        easier:
+          'Appoggia le ginocchia, mantenendo una linea dritta dalla testa alle ginocchia.',
+      },
+    },
+  },
+
   log: {
     title: 'Registro',
     addExerciseHint: 'Aggiungi un esercizio per iniziare.',

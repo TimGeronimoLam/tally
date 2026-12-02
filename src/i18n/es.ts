@@ -44,6 +44,93 @@ export const es: Messages = {
     plank: 'Plancha',
   },
 
+  guide: {
+    steps: 'Pasos',
+    counts: 'Qué cuenta',
+    tips: 'Consejos de técnica',
+    easier: '¿Demasiado difícil?',
+    done: 'Entendido',
+    exercises: {
+      pushups: {
+        title: 'Cómo hacer flexiones',
+        summary: 'Pecho, hombros y tríceps, con el core manteniéndote recto.',
+        steps: [
+          'Apoya las manos en el suelo, algo más abiertas que los hombros.',
+          'Lleva los pies atrás hasta que tu cuerpo forme una línea recta de la cabeza a los talones.',
+          'Dobla los codos y baja el pecho hasta un puño del suelo. Los codos van hacia atrás, a unos 45°, no hacia los lados.',
+          'Empuja el suelo hasta volver a estirar los brazos.',
+        ],
+        counts:
+          'Una repetición: pecho a un puño del suelo y brazos estirados de nuevo.',
+        tips: [
+          'Aprieta abdomen y glúteos para que la cadera no se hunda ni se levante.',
+          'Mira al suelo un poco por delante de las manos para mantener el cuello alineado.',
+          'Inspira al bajar y espira al subir.',
+        ],
+        easier:
+          'Apoya las rodillas en el suelo, o las manos en un banco o contra una pared.',
+      },
+      squats: {
+        title: 'Cómo hacer sentadillas',
+        summary:
+          'Muslos y glúteos, con la espalda y el core manteniéndote erguido.',
+        steps: [
+          'Ponte de pie con los pies a la anchura de los hombros y las puntas un poco hacia fuera.',
+          'Lleva la cadera atrás y dobla las rodillas, como si te sentaras en una silla detrás de ti.',
+          'Baja hasta que los muslos queden paralelos al suelo, con el pecho arriba y los talones apoyados.',
+          'Empuja con todo el pie para volver a ponerte bien recto.',
+        ],
+        counts:
+          'Una repetición: muslos al menos paralelos al suelo y de vuelta de pie.',
+        tips: [
+          'Las rodillas apuntan hacia donde apuntan los pies, sin irse hacia dentro.',
+          'Mantén el peso en el centro del pie para que los talones no se levanten.',
+          'Estira los brazos hacia delante si te ayuda a mantener el equilibrio.',
+        ],
+        easier: 'Siéntate en una silla o un banco y vuelve a levantarte.',
+      },
+      pullups: {
+        title: 'Cómo hacer dominadas',
+        summary: 'Espalda, hombros y brazos: tiras de todo tu peso.',
+        steps: [
+          'Agarra la barra con las palmas hacia delante, las manos algo más abiertas que los hombros.',
+          'Cuélgate con los brazos estirados y baja los hombros, lejos de las orejas.',
+          'Tira de los codos hacia las costillas hasta que la barbilla pase la barra.',
+          'Baja despacio hasta estirar los brazos.',
+        ],
+        counts:
+          'Una repetición: de brazos estirados a barbilla por encima de la barra.',
+        tips: [
+          'Sin balancearte ni patalear: piernas quietas y abdomen firme.',
+          'Sube con el pecho hacia la barra, no con la barbilla.',
+          'Bajar despacio también da fuerza, así que no te dejes caer.',
+        ],
+        easier:
+          'Pasa una banda elástica por la barra para que te ayude, o salta arriba y baja despacio.',
+      },
+      plank: {
+        title: 'Cómo hacer la plancha',
+        summary:
+          'Todo el core, en estático: abdomen, espalda, hombros y glúteos.',
+        steps: [
+          'Apoya los antebrazos en el suelo, con los codos justo debajo de los hombros.',
+          'Lleva los pies atrás, apoyando las puntas.',
+          'Eleva el cuerpo hasta formar una línea recta de la cabeza a los talones.',
+          'Aguanta: aprieta abdomen y glúteos y sigue respirando.',
+        ],
+        counts:
+          'El tiempo cuenta mientras tu cuerpo siga recto. Para cuando la cadera empiece a hundirse.',
+        tips: [
+          'Mantén la cadera alineada: ni hundida ni levantada hacia el techo.',
+          'Empuja el suelo con los antebrazos para que la parte alta de la espalda no se hunda.',
+          'Mira al suelo entre las manos para mantener el cuello largo.',
+        ],
+        easier:
+          'Apoya las rodillas, manteniendo una línea recta de la cabeza a las rodillas.',
+      },
+    },
+  },
+
   log: {
     title: 'Registro',
     addExerciseHint: 'Añade un ejercicio para empezar.',
