@@ -8,6 +8,25 @@ the versions and dates and a test keeps the three in step.
 Releases before 1.5.0 are reconstructed from the deploy history: the app
 shipped as 1.0.0 and every push to `main` went live without a version bump.
 
+## 1.7.0 – 2026-12-16
+
+- Delete entries: Today on the Log screen, and the selected day's total on
+  Stats, open that day's entries with a delete button each. Undo stays on
+  the row while the sheet is open; it logs a copy of the entry rather than
+  clearing `deletedAt`, which a later pull would undo. The Log toast's
+  Undo also removes such a copy. No migration.
+- Units kept apart in achievements: the rep milestones (100 … 100k reps,
+  500 in a day, Set of 100) count only exercises in reps. Timed exercises
+  (sec, min) earn three new badges for 1, 10 and 100 hours, for 34 badges.
+  Streaks and active days still count every exercise. Entries whose
+  exercise has not synced yet count for neither. Badges read an
+  exercise's current unit, so changing it reinterprets past entries.
+- New unit: meters (m). Like km and kg, it counts for neither rep nor time
+  badges.
+- Log keypad keyboard: keys are ignored while a sheet is open; with an
+  amount typed, Enter logs from the page, keypad, Log button, selected
+  chip or +, and other focused controls get their own Enter.
+
 ## 1.6.1 – 2026-11-15
 
 - A member's stats screen (tap them on a challenge leaderboard) shows their

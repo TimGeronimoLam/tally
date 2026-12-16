@@ -670,6 +670,11 @@ export const en = {
     updated: (v: string) => `Tally updated to ${v}`,
     /** Per version, newest first; one sentence per change, as the user sees it. */
     notes: {
+      '1.7.0': [
+        "Delete an entry: tap Today on the Log screen, or a day's total under Stats.",
+        'Stretching, planks and other timed exercises earn their own badges for 1, 10 and 100 hours, and no longer count toward the rep badges.',
+        'New unit: meters (m).',
+      ],
       '1.6.1': [
         'Tap someone on a challenge leaderboard to see their photo big, at the top of their stats.',
         'Profile photos you upload from now on are much sharper.',

@@ -636,6 +636,11 @@ export const nl: Messages = {
     updated: (v: string) => `Tally is nu versie ${v}`,
     /** Per version, newest first; one sentence per change, as the user sees it. */
     notes: {
+      '1.7.0': [
+        'Verwijder een log: tik op Vandaag in het scherm Loggen, of op het totaal van een dag bij Statistieken.',
+        'Stretchen, planken en andere oefeningen op tijd krijgen eigen badges voor 1, 10 en 100 uur, en tellen niet meer mee voor de herhalingsbadges.',
+        'Nieuwe eenheid: meter (m).',
+      ],
       '1.6.1': [
         'Tik op iemand in een challenge-ranglijst om diens foto groot boven de statistieken te zien.',
         "Profielfoto's die je vanaf nu uploadt, zijn veel scherper.",

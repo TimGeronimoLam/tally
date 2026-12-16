@@ -637,6 +637,11 @@ export const fr: Messages = {
     updated: (v: string) => `Tally passe en version ${v}`,
     /** Per version, newest first; one sentence per change, as the user sees it. */
     notes: {
+      '1.7.0': [
+        "Supprime une entrée : touche Aujourd'hui dans l'écran Journal, ou le total d'un jour dans Stats.",
+        'Les étirements, la planche et les autres exercices chronométrés ont leurs propres badges pour 1, 10 et 100 heures, et ne comptent plus pour les badges de répétitions.',
+        'Nouvelle unité : mètres (m).',
+      ],
       '1.6.1': [
         "Touche quelqu'un dans le classement d'un défi pour voir sa photo en grand, en haut de ses statistiques.",
         'Les photos de profil que tu ajoutes désormais sont bien plus nettes.',

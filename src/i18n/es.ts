@@ -629,6 +629,11 @@ export const es: Messages = {
     updated: (v: string) => `Tally se ha actualizado a la ${v}`,
     /** Per version, newest first; one sentence per change, as the user sees it. */
     notes: {
+      '1.7.0': [
+        'Borra un registro: toca Hoy en la pantalla Registro, o el total de un día en Datos.',
+        'Los estiramientos, la plancha y otros ejercicios por tiempo tienen sus propias insignias de 1, 10 y 100 horas, y ya no cuentan para las insignias de repeticiones.',
+        'Nueva unidad: metros (m).',
+      ],
       '1.6.1': [
         'Toca a alguien en la clasificación de un reto para ver su foto en grande, encima de sus estadísticas.',
         'Las fotos de perfil que subas a partir de ahora se ven mucho más nítidas.',

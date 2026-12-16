@@ -641,6 +641,11 @@ export const de: Messages = {
     updated: (v: string) => `Tally ist jetzt Version ${v}`,
     /** Per version, newest first; one sentence per change, as the user sees it. */
     notes: {
+      '1.7.0': [
+        'Einträge löschen: Tippe auf „Heute“ im Bildschirm Loggen oder auf die Tagessumme unter Statistik.',
+        'Dehnen, Planks und andere Übungen auf Zeit bekommen eigene Abzeichen für 1, 10 und 100 Stunden und zählen nicht mehr zu den Wiederholungs-Abzeichen.',
+        'Neue Einheit: Meter (m).',
+      ],
       '1.6.1': [
         'Tippe in einer Challenge-Rangliste auf jemanden, um sein Foto groß über seinen Statistiken zu sehen.',
         'Profilfotos, die du ab jetzt hochlädst, sind viel schärfer.',

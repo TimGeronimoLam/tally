@@ -634,6 +634,11 @@ export const pt: Messages = {
     updated: (v: string) => `O Tally passou para a ${v}`,
     /** Per version, newest first; one sentence per change, as the user sees it. */
     notes: {
+      '1.7.0': [
+        'Apaga um registo: toca em Hoje no ecrã Registo, ou no total de um dia em Dados.',
+        'Os alongamentos, a prancha e outros exercícios por tempo têm os seus próprios crachás de 1, 10 e 100 horas e já não contam para os crachás de repetições.',
+        'Nova unidade: metros (m).',
+      ],
       '1.6.1': [
         'Toca em alguém na classificação de um desafio para ver a foto em grande, no topo das estatísticas.',
         'As fotos de perfil que carregares a partir de agora ficam muito mais nítidas.',
