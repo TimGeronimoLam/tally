@@ -202,6 +202,15 @@ export const fr: Messages = {
       description: (total) => `Enregistrer ${total} au total`,
       progress: (sofar) => `${sofar} pour l'instant`,
     },
+    time: {
+      title: (hours) => (hours === 1 ? '1 heure' : `${hours} heures`),
+      description: (hours) =>
+        `Enregistrer ${hours} h d'exercices chronométrés, comme les étirements`,
+      progress: (minutes, hours) =>
+        minutes < 60
+          ? `${minutes} min pour l'instant`
+          : `${hours} h pour l'instant`,
+    },
     streak: {
       title: (days) => `Série de ${days} jours`,
       description: (days) => `Enregistrer ${days} jours d'affilée`,

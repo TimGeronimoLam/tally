@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import type { Entry } from '../db/types.ts'
+import type { Entry, Exercise } from '../db/types.ts'
 import { computeStats } from '../stats/computeStats.ts'
 import {
   ACHIEVEMENTS,
+  achievementContext,
   biggestSet,
   daysSpanned,
   earlyBirdCount,
@@ -10,8 +11,10 @@ import {
   findNewUnlocks,
   hasComeback,
   hasFullMonth,
+  minutesLogged,
   mostSetsInADay,
   nightOwlCount,
+  repEntries,
   weekendDays,
   type AchievementContext,
 } from './definitions.ts'
@@ -33,21 +36,28 @@ function ctx(
   entries: Entry[],
   today = '2026-10-12',
   social = { joined: 0, hosted: 0, won: 0 },
+  exercises: Exercise[] = [],
 ): AchievementContext {
-  return {
-    stats: computeStats(entries, { today }),
-    entries,
-    exercises: [],
-    social,
-  }
+  return achievementContext(entries, exercises, social, today)
 }
+
+function exercise(id: string, unit: string): Exercise {
+  return { id, name: id, unit, createdAt: 0 }
+}
+
+const NO_SOCIAL = { joined: 0, hosted: 0, won: 0 }
+const UNITS_KNOWN = [
+  exercise('push', 'reps'),
+  exercise('stretch', 'min'),
+  exercise('plank', 'sec'),
+]
 
 const byId = (id: string) => ACHIEVEMENTS.find((a) => a.id === id)!
 
 describe('catalogue', () => {
-  it('has 31 achievements with unique ids', () => {
-    expect(ACHIEVEMENTS).toHaveLength(31)
-    expect(new Set(ACHIEVEMENTS.map((a) => a.id)).size).toBe(31)
+  it('has 34 achievements with unique ids', () => {
+    expect(ACHIEVEMENTS).toHaveLength(34)
+    expect(new Set(ACHIEVEMENTS.map((a) => a.id)).size).toBe(34)
   })
 
   it('keeps the original ids so existing unlocks still match', () => {
@@ -102,6 +112,66 @@ describe('milestones', () => {
     expect(
       byId('big-set-100').check(ctx([...entries, entry('2026-10-03', 100)])),
     ).toBe(true)
+  })
+})
+
+describe('reps and time are kept apart', () => {
+  const mixed = [
+    entry('2026-10-01', 60),
+    entry('2026-10-01', 600, 'stretch'),
+    entry('2026-10-02', 300, 'plank'),
+    entry('2026-10-02', 40, 'unknown'),
+  ]
+  const c = ctx(mixed, '2026-10-12', NO_SOCIAL, UNITS_KNOWN)
+
+  it('rep milestones count only rep exercises and unknown ones', () => {
+    expect(repEntries(mixed, UNITS_KNOWN).map((e) => e.amount)).toEqual([
+      60, 40,
+    ])
+    expect(byId('reps-100').check(c)).toBe(true)
+    expect(byId('reps-1k').check(c)).toBe(false)
+    expect(byId('reps-1k').progress?.(c, en)).toBe('100 so far')
+    expect(byId('big-day-500').check(c)).toBe(false)
+    expect(byId('big-set-100').check(c)).toBe(false)
+  })
+
+  it('timed exercises still count for streaks and active days', () => {
+    expect(c.stats.activeDays).toBe(2)
+    expect(c.reps.activeDays).toBe(2)
+    const onlyStretch = ctx(
+      [entry('2026-10-01', 10, 'stretch'), entry('2026-10-02', 10, 'stretch')],
+      '2026-10-12',
+      NO_SOCIAL,
+      UNITS_KNOWN,
+    )
+    expect(onlyStretch.stats.longestStreak).toBe(2)
+    expect(onlyStretch.reps.allTime).toBe(0)
+  })
+
+  it('time badges add up minutes and seconds', () => {
+    expect(minutesLogged(mixed, UNITS_KNOWN)).toBe(605)
+    expect(byId('time-1h').check(c)).toBe(true)
+    expect(byId('time-10h').check(c)).toBe(true)
+    expect(byId('time-100h').check(c)).toBe(false)
+    expect(byId('time-100h').progress?.(c, en)).toBe('10 h so far')
+  })
+
+  it('time progress reads in minutes under an hour', () => {
+    const short = ctx(
+      [entry('2026-10-01', 15, 'stretch'), entry('2026-10-01', 90, 'plank')],
+      '2026-10-12',
+      NO_SOCIAL,
+      UNITS_KNOWN,
+    )
+    expect(byId('time-1h').check(short)).toBe(false)
+    expect(byId('time-1h').progress?.(short, en)).toBe('16 min so far')
+    expect(byId('time-1h').title(en)).toBe('1 hour')
+    expect(byId('time-10h').title(en)).toBe('10 hours')
+  })
+
+  it('ignores deleted timed entries', () => {
+    const gone = { ...entry('2026-10-01', 120, 'stretch'), deletedAt: 1 }
+    expect(minutesLogged([gone], UNITS_KNOWN)).toBe(0)
   })
 })
 

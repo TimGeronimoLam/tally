@@ -232,6 +232,13 @@ export const en = {
       description: (total: string) => `Log ${total} in total`,
       progress: (sofar: string) => `${sofar} so far`,
     },
+    time: {
+      title: (hours: number) => (hours === 1 ? '1 hour' : `${hours} hours`),
+      description: (hours: number) =>
+        `Log ${hours} h of timed exercises, like stretching`,
+      progress: (minutes: number, hours: string) =>
+        minutes < 60 ? `${minutes} min so far` : `${hours} h so far`,
+    },
     streak: {
       title: (days: number) => `${days}-day streak`,
       description: (days: number) => `Log ${days} days in a row`,

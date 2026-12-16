@@ -8,7 +8,7 @@ import {
   weekdayMondayFirst,
 } from '../lib/date.ts'
 import { formatNumber } from '../lib/format.ts'
-import type { Stats } from '../stats/computeStats.ts'
+import { computeStats, type Stats } from '../stats/computeStats.ts'
 
 export type AchievementSection =
   'milestones' | 'streaks' | 'consistency' | 'social'
@@ -39,13 +39,36 @@ export type AchievementIcon =
         | 'zap'
     }
 
-/** Everything a check may look at. Stats are over all exercises. */
+/** Everything a check may look at. */
 export interface AchievementContext {
+  /** Over all exercises: for streaks and active days, whatever the unit. */
   stats: Stats
+  /** Over exercises counted in reps only: for the rep milestones. */
+  reps: Stats
+  /** Minutes logged on exercises timed in sec or min (stretching, plank…). */
+  minutes: number
   entries: Entry[]
+  /** Archived ones too, so their entries keep their unit. */
   exercises: Exercise[]
   /** Challenge counts, cached locally by src/challenges/social.ts. */
   social: SocialStats
+}
+
+/** Builds the context from live and deleted rows alike; deleted entries are skipped. */
+export function achievementContext(
+  entries: Entry[],
+  exercises: Exercise[],
+  social: SocialStats,
+  today?: string,
+): AchievementContext {
+  return {
+    stats: computeStats(entries, { today }),
+    reps: computeStats(repEntries(entries, exercises), { today }),
+    minutes: minutesLogged(entries, exercises),
+    entries,
+    exercises,
+    social,
+  }
 }
 
 /** Text is resolved against the active dictionary when shown. */
@@ -68,6 +91,40 @@ function live(entries: Iterable<Entry>): Entry[] {
   const out: Entry[] = []
   for (const e of entries) if (e.deletedAt == null) out.push(e)
   return out
+}
+
+/**
+ * Entries of exercises counted in reps. An exercise this device does not
+ * know counts as reps, as everything did before units were kept apart.
+ */
+export function repEntries(
+  entries: Iterable<Entry>,
+  exercises: Iterable<Exercise>,
+): Entry[] {
+  const unit = new Map<string, string>()
+  for (const x of exercises) unit.set(x.id, x.unit)
+  return live(entries).filter(
+    (e) => (unit.get(e.exerciseId) ?? 'reps') === 'reps',
+  )
+}
+
+const MINUTES_PER_UNIT: Record<string, number> = { sec: 1 / 60, min: 1 }
+
+/** Minutes logged on exercises timed in seconds or minutes, rounded down. */
+export function minutesLogged(
+  entries: Iterable<Entry>,
+  exercises: Iterable<Exercise>,
+): number {
+  const factor = new Map<string, number>()
+  for (const x of exercises) {
+    const f = MINUTES_PER_UNIT[x.unit]
+    if (f) factor.set(x.id, f)
+  }
+  let total = 0
+  for (const e of live(entries))
+    total += e.amount * (factor.get(e.exerciseId) ?? 0)
+  // Rounded to the second first, so 0.1 + 0.2 style sums do not drop a minute.
+  return Math.floor(Math.round(total * 60) / 60)
 }
 
 /** Number of entries logged before 07:00 local time. */
@@ -171,9 +228,25 @@ function milestone(total: number, text: string, id: string): Achievement {
     title: (m) => m.achievements.reps.title(formatNumber(total)),
     description: (m) => m.achievements.reps.description(formatNumber(total)),
     icon: { text },
-    check: ({ stats }) => stats.allTime >= total,
-    progress: ({ stats }, m) =>
-      m.achievements.reps.progress(formatNumber(stats.allTime)),
+    check: ({ reps }) => reps.allTime >= total,
+    progress: ({ reps }, m) =>
+      m.achievements.reps.progress(formatNumber(reps.allTime)),
+  }
+}
+
+function timed(hours: number, text: string, id: string): Achievement {
+  return {
+    id,
+    section: 'milestones',
+    title: (m) => m.achievements.time.title(hours),
+    description: (m) => m.achievements.time.description(hours),
+    icon: { text },
+    check: ({ minutes }) => minutes >= hours * 60,
+    progress: ({ minutes }, m) =>
+      m.achievements.time.progress(
+        minutes,
+        formatNumber(Math.floor(minutes / 6) / 10),
+      ),
   }
 }
 
@@ -223,9 +296,9 @@ export const ACHIEVEMENTS: Achievement[] = [
     title: (m) => m.achievements.bigDay.title(formatNumber(500)),
     description: (m) => m.achievements.bigDay.description(formatNumber(500)),
     icon: { icon: 'stats' },
-    check: ({ stats }) => (stats.bestDay?.total ?? 0) >= 500,
-    progress: ({ stats }, m) =>
-      m.achievements.bigDay.progress(formatNumber(stats.bestDay?.total ?? 0)),
+    check: ({ reps }) => (reps.bestDay?.total ?? 0) >= 500,
+    progress: ({ reps }, m) =>
+      m.achievements.bigDay.progress(formatNumber(reps.bestDay?.total ?? 0)),
   },
   {
     id: 'big-set-100',
@@ -233,10 +306,16 @@ export const ACHIEVEMENTS: Achievement[] = [
     title: (m) => m.achievements.bigSet.title(formatNumber(100)),
     description: (m) => m.achievements.bigSet.description(formatNumber(100)),
     icon: { icon: 'zap' },
-    check: ({ entries }) => biggestSet(entries) >= 100,
-    progress: ({ entries }, m) =>
-      m.achievements.bigSet.progress(formatNumber(biggestSet(entries))),
+    check: ({ entries, exercises }) =>
+      biggestSet(repEntries(entries, exercises)) >= 100,
+    progress: ({ entries, exercises }, m) =>
+      m.achievements.bigSet.progress(
+        formatNumber(biggestSet(repEntries(entries, exercises))),
+      ),
   },
+  timed(1, '1h', 'time-1h'),
+  timed(10, '10h', 'time-10h'),
+  timed(100, '100h', 'time-100h'),
 
   streak(3, 'streak-3'),
   streak(7, 'streak-7'),

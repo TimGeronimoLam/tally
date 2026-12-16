@@ -201,6 +201,13 @@ export const de: Messages = {
       description: (total) => `Insgesamt ${total} loggen`,
       progress: (sofar) => `${sofar} bisher`,
     },
+    time: {
+      title: (hours) => (hours === 1 ? '1 Stunde' : `${hours} Stunden`),
+      description: (hours) =>
+        `${hours} Std. Übungen auf Zeit loggen, z. B. Dehnen`,
+      progress: (minutes, hours) =>
+        minutes < 60 ? `${minutes} Min. bisher` : `${hours} Std. bisher`,
+    },
     streak: {
       title: (days) => `${days}-Tage-Streak`,
       description: (days) => `${days} Tage in Folge loggen`,

@@ -1,8 +1,11 @@
 import { readSocialStats } from '../challenges/social.ts'
 import { unlockAchievements } from '../db/achievements.ts'
 import { db } from '../db/db.ts'
-import { computeStats } from '../stats/computeStats.ts'
-import { findNewUnlocks, type Achievement } from './definitions.ts'
+import {
+  achievementContext,
+  findNewUnlocks,
+  type Achievement,
+} from './definitions.ts'
 
 /**
  * Check every locked achievement against the current data and persist any
@@ -18,7 +21,7 @@ export async function evaluateAchievements(): Promise<Achievement[]> {
     readSocialStats(),
   ])
   const fresh = findNewUnlocks(
-    { stats: computeStats(entries), entries, exercises, social },
+    achievementContext(entries, exercises, social),
     unlocked.map((u) => u.id),
   )
   await unlockAchievements(fresh.map((a) => a.id))

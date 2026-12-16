@@ -201,6 +201,13 @@ export const es: Messages = {
       description: (total) => `Registrar ${total} en total`,
       progress: (sofar) => `${sofar} hasta ahora`,
     },
+    time: {
+      title: (hours) => (hours === 1 ? '1 hora' : `${hours} horas`),
+      description: (hours) =>
+        `Registrar ${hours} h de ejercicios por tiempo, como estiramientos`,
+      progress: (minutes, hours) =>
+        minutes < 60 ? `${minutes} min hasta ahora` : `${hours} h hasta ahora`,
+    },
     streak: {
       title: (days) => `Racha de ${days} días`,
       description: (days) => `Registrar ${days} días seguidos`,

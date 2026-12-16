@@ -200,6 +200,13 @@ export const nl: Messages = {
       description: (total) => `Log in totaal ${total}`,
       progress: (sofar) => `${sofar} tot nu toe`,
     },
+    time: {
+      title: (hours) => (hours === 1 ? '1 uur' : `${hours} uur`),
+      description: (hours) =>
+        `Log ${hours} uur aan oefeningen op tijd, zoals stretchen`,
+      progress: (minutes, hours) =>
+        minutes < 60 ? `${minutes} min tot nu toe` : `${hours} uur tot nu toe`,
+    },
     streak: {
       title: (days) => `Reeks van ${days} dagen`,
       description: (days) => `Log ${days} dagen op rij`,
