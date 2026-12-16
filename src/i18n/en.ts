@@ -672,7 +672,7 @@ export const en = {
     notes: {
       '1.7.0': [
         "Delete an entry: tap Today on the Log screen, or a day's total under Stats.",
-        'Stretching, planks and other timed exercises earn their own badges for 1, 10 and 100 hours, and no longer count toward the rep badges.',
+        'Plank and other exercises timed in seconds or minutes earn their own badges for 1, 10 and 100 hours, and no longer count toward the rep badges.',
         'New unit: meters (m).',
       ],
       '1.6.1': [

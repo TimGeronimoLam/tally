@@ -643,7 +643,7 @@ export const de: Messages = {
     notes: {
       '1.7.0': [
         'Einträge löschen: Tippe auf „Heute“ im Bildschirm Loggen oder auf die Tagessumme unter Statistik.',
-        'Dehnen, Planks und andere Übungen auf Zeit bekommen eigene Abzeichen für 1, 10 und 100 Stunden und zählen nicht mehr zu den Wiederholungs-Abzeichen.',
+        'Plank und andere Übungen in Sekunden oder Minuten bekommen eigene Abzeichen für 1, 10 und 100 Stunden und zählen nicht mehr zu den Wiederholungs-Abzeichen.',
         'Neue Einheit: Meter (m).',
       ],
       '1.6.1': [

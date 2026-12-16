@@ -636,7 +636,7 @@ export const pt: Messages = {
     notes: {
       '1.7.0': [
         'Apaga um registo: toca em Hoje no ecrã Registo, ou no total de um dia em Dados.',
-        'Os alongamentos, a prancha e outros exercícios por tempo têm os seus próprios crachás de 1, 10 e 100 horas e já não contam para os crachás de repetições.',
+        'A prancha e outros exercícios em segundos ou minutos têm os seus próprios crachás de 1, 10 e 100 horas e já não contam para os crachás de repetições.',
         'Nova unidade: metros (m).',
       ],
       '1.6.1': [

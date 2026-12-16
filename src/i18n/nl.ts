@@ -638,7 +638,7 @@ export const nl: Messages = {
     notes: {
       '1.7.0': [
         'Verwijder een log: tik op Vandaag in het scherm Loggen, of op het totaal van een dag bij Statistieken.',
-        'Stretchen, planken en andere oefeningen op tijd krijgen eigen badges voor 1, 10 en 100 uur, en tellen niet meer mee voor de herhalingsbadges.',
+        'Plank en andere oefeningen in seconden of minuten krijgen eigen badges voor 1, 10 en 100 uur, en tellen niet meer mee voor de herhalingsbadges.',
         'Nieuwe eenheid: meter (m).',
       ],
       '1.6.1': [

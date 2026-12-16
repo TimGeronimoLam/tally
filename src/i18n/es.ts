@@ -631,7 +631,7 @@ export const es: Messages = {
     notes: {
       '1.7.0': [
         'Borra un registro: toca Hoy en la pantalla Registro, o el total de un día en Datos.',
-        'Los estiramientos, la plancha y otros ejercicios por tiempo tienen sus propias insignias de 1, 10 y 100 horas, y ya no cuentan para las insignias de repeticiones.',
+        'La plancha y otros ejercicios en segundos o minutos tienen sus propias insignias de 1, 10 y 100 horas, y ya no cuentan para las insignias de repeticiones.',
         'Nueva unidad: metros (m).',
       ],
       '1.6.1': [

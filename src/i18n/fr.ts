@@ -639,7 +639,7 @@ export const fr: Messages = {
     notes: {
       '1.7.0': [
         "Supprime une entrée : touche Aujourd'hui dans l'écran Journal, ou le total d'un jour dans Stats.",
-        'Les étirements, la planche et les autres exercices chronométrés ont leurs propres badges pour 1, 10 et 100 heures, et ne comptent plus pour les badges de répétitions.',
+        'La planche et les autres exercices en secondes ou en minutes ont leurs propres badges pour 1, 10 et 100 heures, et ne comptent plus pour les badges de répétitions.',
         'Nouvelle unité : mètres (m).',
       ],
       '1.6.1': [

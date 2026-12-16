@@ -631,7 +631,7 @@ export const it: Messages = {
     notes: {
       '1.7.0': [
         'Elimina una registrazione: tocca Oggi nella schermata Registro, o il totale di un giorno in Statistiche.',
-        'Lo stretching, il plank e gli altri esercizi a tempo hanno i loro badge per 1, 10 e 100 ore e non contano più per i badge delle ripetizioni.',
+        'Il plank e gli altri esercizi in secondi o minuti hanno i loro badge per 1, 10 e 100 ore e non contano più per i badge delle ripetizioni.',
         'Nuova unità: metri (m).',
       ],
       '1.6.1': [
