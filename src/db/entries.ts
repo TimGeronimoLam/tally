@@ -38,9 +38,11 @@ export async function deleteEntry(id: string): Promise<void> {
 export async function deleteEntryOrCopy(entry: Entry): Promise<void> {
   const current = await db.entries.get(entry.id)
   if (current && current.deletedAt == null) return deleteEntry(entry.id)
+  // Sync may since have moved the entry (and its copy) to a merged exercise.
+  const exerciseId = current?.exerciseId ?? entry.exerciseId
   const copy = await db.entries
     .where('[exerciseId+loggedAt]')
-    .equals([entry.exerciseId, entry.loggedAt])
+    .equals([exerciseId, entry.loggedAt])
     .filter((e) => e.deletedAt == null && e.amount === entry.amount)
     .first()
   if (copy) await deleteEntry(copy.id)
