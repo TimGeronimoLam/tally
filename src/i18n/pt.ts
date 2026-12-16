@@ -159,6 +159,7 @@ export const pt: Messages = {
     undo: (amount, unit, time) => `Anular apagar ${amount} ${unit} às ${time}`,
     deleted: (amount, unit) => `${amount} ${unit} apagadas`,
     couldNotDelete: 'Não foi possível apagar. Tente novamente.',
+    couldNotUndo: 'Não foi possível anular. Tente novamente.',
     empty: 'Nada registado neste dia.',
     show: 'Ver registos',
   },

@@ -161,6 +161,7 @@ export const es: Messages = {
       `Deshacer la eliminación de ${amount} ${unit} a las ${time}`,
     deleted: (amount, unit) => `${amount} ${unit} eliminadas`,
     couldNotDelete: 'No se pudo eliminar. Inténtalo de nuevo.',
+    couldNotUndo: 'No se pudo deshacer. Inténtalo de nuevo.',
     empty: 'Nada registrado este día.',
     show: 'Ver registros',
   },

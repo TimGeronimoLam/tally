@@ -1,18 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { deleteEntries } from '../../db/entries.ts'
+import { deleteEntry, logEntry } from '../../db/entries.ts'
 import type { Entry, Exercise } from '../../db/types.ts'
 import { useT } from '../../i18n/index.ts'
 import { cn } from '../../lib/cn.ts'
 import { formatNumber, formatTime, unitLabel } from '../../lib/format.ts'
 import { haptic } from '../../lib/haptics.ts'
-import { useToast } from '../../lib/toast.ts'
 import { Button, IconButton, ListGroup, Sheet, TrashIcon } from '../ui/index.ts'
 
 export interface DayEntriesSheetProps {
   open: boolean
   /** Heading, e.g. "Today" or "Sun, 12 Oct". */
   title: string
-  /** Live entries to list. */
+  /** Live entries to list; a delete or an Undo shows up through them. */
   entries: Entry[]
   /** Names and units for the entries; include archived exercises. */
   exercises: Exercise[]
@@ -20,11 +19,14 @@ export interface DayEntriesSheetProps {
 }
 
 /**
- * One day's entries, newest first, each with a delete button. A deleted row
- * stays in place, struck through, with Undo until the sheet closes (a toast
- * would sit behind the sheet, out of reach). The deletes are written only
- * then, in one go: Undo never has to restore an entry whose delete may
- * already have synced, which a later pull would delete again.
+ * One day's entries, newest first, each with a delete button. A delete is
+ * written at once; the row stays in place, struck through, with Undo until
+ * the sheet closes (a toast would sit behind the sheet, out of reach).
+ *
+ * Undo logs a copy of the entry (same exercise, amount and time) instead of
+ * clearing `deletedAt`: sync keeps the latest delete, so once the delete
+ * had synced, a restored entry would be deleted again by the next pull.
+ * A new entry is plain append-only data and syncs like any other.
  */
 export function DayEntriesSheet({
   open,
@@ -34,42 +36,33 @@ export function DayEntriesSheet({
   onClose,
 }: DayEntriesSheetProps) {
   const t = useT()
-  const toast = useToast()
   // Deleted while the sheet is open; they keep their row for Undo.
   const [removed, setRemoved] = useState<Entry[]>([])
+  const [error, setError] = useState<string | null>(null)
   const [prevOpen, setPrevOpen] = useState(open)
   if (open !== prevOpen) {
     setPrevOpen(open)
-    if (open) setRemoved([])
+    if (open) {
+      setRemoved([])
+      setError(null)
+    }
   }
-  // The ids to delete when the sheet closes (or unmounts while open).
-  const pending = useRef<string[]>([])
-  useEffect(() => {
-    if (open) return
-    const ids = pending.current
-    pending.current = []
-    if (ids.length === 0) return
-    deleteEntries(ids).catch(() => toast({ message: t.entries.couldNotDelete }))
-  }, [open, toast, t])
-  useEffect(
-    () => () => {
-      const ids = pending.current
-      pending.current = []
-      if (ids.length > 0) void deleteEntries(ids).catch(() => {})
-    },
-    [],
-  )
+  // Rows with a write in flight; a second tap on them is ignored.
+  const busy = useRef(new Set<string>())
 
-  // Focus follows a row's button as it swaps between delete and Undo.
+  // Focus follows a row's button as it swaps between delete and Undo
+  // (after Undo, to the copy's row once the live query shows it).
   const focusId = useRef<string | null>(null)
   const list = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const id = focusId.current
     if (!id) return
+    const button = list.current?.querySelector<HTMLElement>(
+      `[data-entry="${CSS.escape(id)}"] button`,
+    )
+    if (!button) return
     focusId.current = null
-    list.current
-      ?.querySelector<HTMLElement>(`[data-entry="${CSS.escape(id)}"] button`)
-      ?.focus()
+    button.focus()
   })
 
   const byId = useMemo(
@@ -87,17 +80,36 @@ export function DayEntriesSheet({
     return exercise ? unitLabel(exercise, t) : ''
   }
 
-  function remove(e: Entry) {
+  async function remove(e: Entry) {
+    if (busy.current.has(e.id)) return
+    busy.current.add(e.id)
     haptic('tap')
+    setError(null)
     focusId.current = e.id
-    pending.current = [...pending.current, e.id]
     setRemoved((r) => [...r, e])
+    try {
+      await deleteEntry(e.id)
+    } catch {
+      setRemoved((r) => r.filter((x) => x.id !== e.id))
+      setError(t.entries.couldNotDelete)
+    } finally {
+      busy.current.delete(e.id)
+    }
   }
 
-  function undo(e: Entry) {
-    focusId.current = e.id
-    pending.current = pending.current.filter((id) => id !== e.id)
-    setRemoved((r) => r.filter((x) => x.id !== e.id))
+  async function undo(e: Entry) {
+    if (busy.current.has(e.id)) return
+    busy.current.add(e.id)
+    setError(null)
+    try {
+      const copy = await logEntry(e.exerciseId, e.amount, e.loggedAt)
+      focusId.current = copy.id
+      setRemoved((r) => r.filter((x) => x.id !== e.id))
+    } catch {
+      setError(t.entries.couldNotUndo)
+    } finally {
+      busy.current.delete(e.id)
+    }
   }
 
   return (
@@ -144,7 +156,7 @@ export function DayEntriesSheet({
                       variant="ghost"
                       size="sm"
                       aria-label={t.entries.undo(amount, label(e), time)}
-                      onClick={() => undo(e)}
+                      onClick={() => void undo(e)}
                       className="mr-1"
                     >
                       {t.log.undo}
@@ -152,7 +164,7 @@ export function DayEntriesSheet({
                   ) : (
                     <IconButton
                       aria-label={t.entries.delete(amount, label(e), time)}
-                      onClick={() => remove(e)}
+                      onClick={() => void remove(e)}
                       className="text-muted"
                     >
                       <TrashIcon size={20} />
@@ -163,6 +175,11 @@ export function DayEntriesSheet({
             })}
           </ListGroup>
         </div>
+      )}
+      {error && (
+        <p role="alert" className="text-[13px] text-danger">
+          {error}
+        </p>
       )}
       <p role="status" aria-live="polite" className="sr-only">
         {removed.length > 0 &&

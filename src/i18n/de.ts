@@ -161,6 +161,7 @@ export const de: Messages = {
       `Löschen von ${amount} ${unit} um ${time} rückgängig machen`,
     deleted: (amount, unit) => `${amount} ${unit} gelöscht`,
     couldNotDelete: 'Löschen fehlgeschlagen. Bitte erneut versuchen.',
+    couldNotUndo: 'Rückgängig machen fehlgeschlagen. Bitte erneut versuchen.',
     empty: 'An diesem Tag nichts geloggt.',
     show: 'Einträge anzeigen',
   },
