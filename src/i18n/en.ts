@@ -183,6 +183,19 @@ export const en = {
     archived: (name: string) => `${name} archived`,
   },
 
+  entries: {
+    /** Screen-reader name of an entry's delete button. */
+    delete: (amount: string, unit: string, time: string) =>
+      `Delete ${amount} ${unit} at ${time}`,
+    undo: (amount: string, unit: string, time: string) =>
+      `Undo deleting ${amount} ${unit} at ${time}`,
+    /** Announced to screen readers after a delete. */
+    deleted: (amount: string, unit: string) => `${amount} ${unit} deleted`,
+    empty: 'Nothing logged on this day.',
+    /** Screen-reader hint on a total that opens its entries. */
+    show: 'Show entries',
+  },
+
   stats: {
     title: 'Stats',
     since: (month: string) => `Since ${month}`,

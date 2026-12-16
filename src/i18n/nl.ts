@@ -154,6 +154,15 @@ export const nl: Messages = {
     archived: (name) => `${name} gearchiveerd`,
   },
 
+  entries: {
+    delete: (amount, unit, time) => `${amount} ${unit} om ${time} verwijderen`,
+    undo: (amount, unit, time) =>
+      `Verwijderen van ${amount} ${unit} om ${time} ongedaan maken`,
+    deleted: (amount, unit) => `${amount} ${unit} verwijderd`,
+    empty: 'Niets gelogd op deze dag.',
+    show: 'Logs tonen',
+  },
+
   stats: {
     title: 'Statistieken',
     since: (month) => `Sinds ${month}`,

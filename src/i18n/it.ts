@@ -153,6 +153,15 @@ export const it: Messages = {
     archived: (name) => `${name} archiviato`,
   },
 
+  entries: {
+    delete: (amount, unit, time) => `Elimina ${amount} ${unit} delle ${time}`,
+    undo: (amount, unit, time) =>
+      `Annulla l'eliminazione di ${amount} ${unit} delle ${time}`,
+    deleted: (amount, unit) => `${amount} ${unit} eliminate`,
+    empty: 'Niente registrato in questo giorno.',
+    show: 'Mostra registrazioni',
+  },
+
   stats: {
     title: 'Statistiche',
     since: (month) => `Da ${month}`,

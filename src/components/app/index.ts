@@ -2,6 +2,7 @@
 export * from './AppShell.tsx'
 export * from './ChallengeCard.tsx'
 export * from './DateRangeFields.tsx'
+export * from './DayEntriesSheet.tsx'
 export * from './EmailCodeSheet.tsx'
 export * from './EmailSheet.tsx'
 export * from './ExerciseChips.tsx'

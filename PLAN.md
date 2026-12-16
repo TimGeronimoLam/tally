@@ -45,6 +45,7 @@ Entries are immutable apart from `deletedAt` (soft delete). Stats are always der
   - Today's total for the selected exercise
   - Toast "25 pushups logged" with Undo (soft-deletes the entry)
 - [x] Add / edit / archive exercise via the "+" chip (edit: tap the active chip)
+- [x] Delete entries (2026-12-16): tap Today on Log, or the selected day's total on Stats, for that day's entries; each has a delete button and an inline Undo while the sheet is open
 - [x] Use `useLiveQuery` from `dexie-react-hooks` so all screens update reactively
 
 **Milestone:** log workouts on your phone, fully offline.

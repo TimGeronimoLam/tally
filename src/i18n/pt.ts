@@ -154,6 +154,14 @@ export const pt: Messages = {
     archived: (name) => `${name} arquivado`,
   },
 
+  entries: {
+    delete: (amount, unit, time) => `Apagar ${amount} ${unit} às ${time}`,
+    undo: (amount, unit, time) => `Anular apagar ${amount} ${unit} às ${time}`,
+    deleted: (amount, unit) => `${amount} ${unit} apagadas`,
+    empty: 'Nada registado neste dia.',
+    show: 'Ver registos',
+  },
+
   stats: {
     title: 'Dados',
     since: (month) => `Desde ${month}`,

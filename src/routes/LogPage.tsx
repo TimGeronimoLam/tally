@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { evaluateAchievements } from '../achievements/index.ts'
 import {
+  DayEntriesSheet,
   ExerciseChips,
   ExerciseGuideLink,
   ExerciseGuideSheet,
@@ -11,6 +12,7 @@ import {
 import {
   BigNumber,
   Button,
+  ChevronRightIcon,
   Gutter,
   Keypad,
   Screen,
@@ -47,6 +49,7 @@ export function LogPage() {
   const todayTotal = todayEntries.reduce((sum, e) => sum + e.amount, 0)
   const [sheet, setSheet] = useState<SheetState>({ mode: 'closed' })
   const [guideOpen, setGuideOpen] = useState(false)
+  const [todayOpen, setTodayOpen] = useState(false)
   const guide = selected?.builtin ?? null
 
   // Enter on a physical keyboard submits; the ref avoids a hook ordering cycle.
@@ -143,11 +146,26 @@ export function LogPage() {
 
       {selected && (
         <>
-          <Gutter className="flex items-center justify-between pb-3 text-[15px]">
-            <span className="text-muted">{t.log.today}</span>
-            <span className="font-semibold">
-              {formatNumber(todayTotal)} {unitLabel(selected, t)}
-            </span>
+          <Gutter className="pb-3">
+            {/* Opens today's entries, where each one can be deleted. */}
+            <button
+              type="button"
+              disabled={todayEntries.length === 0}
+              aria-haspopup="dialog"
+              aria-description={
+                todayEntries.length > 0 ? t.entries.show : undefined
+              }
+              onClick={() => setTodayOpen(true)}
+              className="pressable -mx-2 flex w-[calc(100%+1rem)] items-center justify-between rounded-control px-2 py-1 text-left text-[15px] text-fg"
+            >
+              <span className="text-muted">{t.log.today}</span>
+              <span className="flex items-center gap-1 font-semibold">
+                {formatNumber(todayTotal)} {unitLabel(selected, t)}
+                {todayEntries.length > 0 && (
+                  <ChevronRightIcon size={16} className="text-faint" />
+                )}
+              </span>
+            </button>
           </Gutter>
           <Gutter className="pb-3">
             <Button size="lg" fullWidth disabled={!canLog} onClick={log}>
@@ -166,6 +184,15 @@ export function LogPage() {
         onArchive={sheet.mode === 'edit' ? archive : undefined}
         onClose={() => setSheet({ mode: 'closed' })}
       />
+      {selected && (
+        <DayEntriesSheet
+          open={todayOpen}
+          title={t.log.today}
+          entries={todayEntries}
+          exercises={[selected]}
+          onClose={() => setTodayOpen(false)}
+        />
+      )}
       <ExerciseGuideSheet
         exercise={guide}
         open={guideOpen && guide !== null}

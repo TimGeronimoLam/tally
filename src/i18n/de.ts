@@ -155,6 +155,15 @@ export const de: Messages = {
     archived: (name) => `${name} archiviert`,
   },
 
+  entries: {
+    delete: (amount, unit, time) => `${amount} ${unit} um ${time} löschen`,
+    undo: (amount, unit, time) =>
+      `Löschen von ${amount} ${unit} um ${time} rückgängig machen`,
+    deleted: (amount, unit) => `${amount} ${unit} gelöscht`,
+    empty: 'An diesem Tag nichts geloggt.',
+    show: 'Einträge anzeigen',
+  },
+
   stats: {
     title: 'Statistik',
     since: (month) => `Seit ${month}`,

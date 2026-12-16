@@ -156,6 +156,15 @@ export const fr: Messages = {
     archived: (name) => `${name} archivé`,
   },
 
+  entries: {
+    delete: (amount, unit, time) => `Supprimer ${amount} ${unit} à ${time}`,
+    undo: (amount, unit, time) =>
+      `Annuler la suppression de ${amount} ${unit} à ${time}`,
+    deleted: (amount, unit) => `${amount} ${unit} supprimées`,
+    empty: 'Rien enregistré ce jour-là.',
+    show: 'Voir les entrées',
+  },
+
   stats: {
     title: 'Stats',
     since: (month) => `Depuis ${month}`,

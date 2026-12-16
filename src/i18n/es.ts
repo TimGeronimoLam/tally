@@ -155,6 +155,15 @@ export const es: Messages = {
     archived: (name) => `${name} archivado`,
   },
 
+  entries: {
+    delete: (amount, unit, time) => `Eliminar ${amount} ${unit} a las ${time}`,
+    undo: (amount, unit, time) =>
+      `Deshacer la eliminación de ${amount} ${unit} a las ${time}`,
+    deleted: (amount, unit) => `${amount} ${unit} eliminadas`,
+    empty: 'Nada registrado este día.',
+    show: 'Ver registros',
+  },
+
   stats: {
     title: 'Datos',
     since: (month) => `Desde ${month}`,

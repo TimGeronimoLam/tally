@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
+import { DayEntriesSheet } from '../components/app/index.ts'
 import {
   BarChart,
-  Card,
   ChevronLeftIcon,
   ChevronRightIcon,
   Chip,
@@ -15,7 +15,11 @@ import {
   Tile,
   TileGrid,
 } from '../components/ui/index.ts'
-import { useAllEntries, useExercises } from '../db/index.ts'
+import {
+  useAllEntries,
+  useArchivedExercises,
+  useExercises,
+} from '../db/index.ts'
 import { useLocale, useT } from '../i18n/index.ts'
 import { dayKey, parseDayKey, weekdayMondayFirst } from '../lib/date.ts'
 import { haptic } from '../lib/haptics.ts'
@@ -75,13 +79,16 @@ function saveRange(range: ChartRange) {
 export function StatsPage() {
   const t = useT()
   const locale = useLocale()
-  const exercises = useExercises() ?? []
+  const active = useExercises()
+  const exercises = active ?? []
+  const archived = useArchivedExercises()
   const entries = useAllEntries()
   const [filter, setFilter] = useState<ExerciseFilter>('all')
   const [range, setRange] = useState(readRange)
   const [offset, setOffset] = useState(0)
   const today = dayKey()
   const [selectedDay, setSelectedDay] = useState(today)
+  const [dayOpen, setDayOpen] = useState(false)
   const swipeStart = useRef<{ x: number; y: number } | null>(null)
 
   const stats = useMemo(
@@ -98,6 +105,21 @@ export function StatsPage() {
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [stats, today, locale],
+  )
+
+  const dayEntries = useMemo(
+    () =>
+      (entries ?? []).filter(
+        (e) =>
+          dayKey(e.loggedAt) === selectedDay &&
+          (filter === 'all' || e.exerciseId === filter),
+      ),
+    [entries, selectedDay, filter],
+  )
+  // Every exercise an entry may belong to, archived ones too, for its label.
+  const allExercises = useMemo(
+    () => [...(active ?? []), ...(archived ?? [])],
+    [active, archived],
   )
 
   // Switching exercise can leave fewer pages than the one being viewed.
@@ -212,17 +234,30 @@ export function StatsPage() {
       </Gutter>
 
       <Gutter className="pt-3.5">
-        <Card className="flex items-center justify-between px-3.5 py-3">
+        {/* Opens the day's entries, where each one can be deleted. */}
+        <button
+          type="button"
+          disabled={dayEntries.length === 0}
+          aria-haspopup="dialog"
+          aria-description={dayEntries.length > 0 ? t.entries.show : undefined}
+          onClick={() => setDayOpen(true)}
+          className="pressable flex w-full items-center justify-between gap-2 rounded-card bg-surface py-3 pr-2.5 pl-3.5 text-left text-fg"
+        >
           <span className="text-sm font-semibold">
             {formatRelativeDay(selectedDay, today, t)}
           </span>
-          <span className="text-[20px] font-semibold tracking-[-0.02em]">
-            {formatNumber(stats.dailyTotals.get(selectedDay) ?? 0)}
-            <span className="ml-1 text-[13px] font-medium text-muted">
-              {unit}
+          <span className="flex items-center gap-1">
+            <span className="text-[20px] font-semibold tracking-[-0.02em]">
+              {formatNumber(stats.dailyTotals.get(selectedDay) ?? 0)}
+              <span className="ml-1 text-[13px] font-medium text-muted">
+                {unit}
+              </span>
             </span>
+            {dayEntries.length > 0 && (
+              <ChevronRightIcon size={18} className="text-faint" />
+            )}
           </span>
-        </Card>
+        </button>
       </Gutter>
 
       <Gutter className="pt-3.5">
@@ -325,6 +360,14 @@ export function StatsPage() {
           />
         </div>
       </Gutter>
+
+      <DayEntriesSheet
+        open={dayOpen}
+        title={formatRelativeDay(selectedDay, today, t)}
+        entries={dayEntries}
+        exercises={allExercises}
+        onClose={() => setDayOpen(false)}
+      />
     </Screen>
   )
 }
