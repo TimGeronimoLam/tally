@@ -170,7 +170,13 @@ export function LogPage() {
             </button>
           </Gutter>
           <Gutter className="pb-3">
-            <Button size="lg" fullWidth disabled={!canLog} onClick={log}>
+            <Button
+              size="lg"
+              fullWidth
+              disabled={!canLog}
+              onClick={log}
+              data-keypad-enter
+            >
               {t.log.logButton}
             </Button>
           </Gutter>

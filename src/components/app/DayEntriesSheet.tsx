@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { deleteEntry, logEntry } from '../../db/entries.ts'
+import { deleteEntry, logCopyOf } from '../../db/entries.ts'
 import type { Entry, Exercise } from '../../db/types.ts'
 import { useT } from '../../i18n/index.ts'
 import { cn } from '../../lib/cn.ts'
@@ -88,13 +88,14 @@ export function DayEntriesSheet({
     busy.current.add(e.id)
     haptic('tap')
     setError(null)
-    focusId.current = e.id
-    setRemoved((r) => [...r, e])
     try {
+      // The row turns into Undo only once the delete is written, so an
+      // Undo never races the delete it undoes.
       await deleteEntry(e.id)
+      focusId.current = e.id
+      setRemoved((r) => [...r, e])
       setAnnouncement(t.entries.deleted(formatNumber(e.amount), label(e)))
     } catch {
-      setRemoved((r) => r.filter((x) => x.id !== e.id))
       setError(t.entries.couldNotDelete)
     } finally {
       busy.current.delete(e.id)
@@ -106,7 +107,7 @@ export function DayEntriesSheet({
     busy.current.add(e.id)
     setError(null)
     try {
-      const copy = await logEntry(e.exerciseId, e.amount, e.loggedAt)
+      const copy = await logCopyOf(e)
       focusId.current = copy.id
       setRemoved((r) => r.filter((x) => x.id !== e.id))
       setAnnouncement(t.entries.restored(formatNumber(e.amount), label(e)))

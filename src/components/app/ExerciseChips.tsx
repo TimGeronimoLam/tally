@@ -29,6 +29,8 @@ export function ExerciseChips({
             key={ex.id}
             selected={selected}
             title={selected ? t.log.tapAgainToEdit : undefined}
+            // A click focuses the chip; Enter after typing still logs.
+            data-keypad-enter
             onClick={() => (selected ? onEdit(ex) : onSelect(ex.id))}
           >
             {ex.name}

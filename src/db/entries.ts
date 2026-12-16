@@ -31,6 +31,17 @@ export async function deleteEntry(id: string): Promise<void> {
 }
 
 /**
+ * Undoes a delete by logging a copy: same amount and time, under the
+ * exercise the entry is in now (sync may have moved it to a merged one).
+ * Unlike clearing `deletedAt`, this survives a delete that already synced.
+ */
+export async function logCopyOf(entry: Entry): Promise<Entry> {
+  const current = await db.entries.get(entry.id)
+  const exerciseId = current?.exerciseId ?? entry.exerciseId
+  return logEntry(exerciseId, entry.amount, entry.loggedAt)
+}
+
+/**
  * Deletes `entry`, or, when it is already deleted, the live copy an Undo in
  * the day sheet logged in its place (same exercise, time and amount). For
  * an Undo that may outlive the entry's id, like the toast after logging.

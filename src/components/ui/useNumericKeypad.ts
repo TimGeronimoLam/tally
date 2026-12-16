@@ -5,7 +5,10 @@ export interface NumericKeypadOptions {
   maxDigits?: number
   /** Also accept digits / Backspace from a physical keyboard. */
   keyboard?: boolean
-  /** Called on Enter when `keyboard` is on. */
+  /**
+   * Called on Enter when `keyboard` is on and focus is on the page, the
+   * keypad, or an element marked `data-keypad-enter`.
+   */
   onSubmit?: () => void
 }
 
@@ -41,13 +44,14 @@ export function useNumericKeypad({
       if (/^[0-9]$/.test(e.key)) press(e.key as KeypadKey)
       else if (e.key === 'Backspace') press('delete')
       else if (e.key === 'Enter') {
-        // With an amount typed, Enter logs it wherever focus is (say, on the
-        // chip just clicked). With none, a focused button or link gets its
-        // own Enter, except the keypad's keys, which a mouse click focuses.
+        // Enter logs from the page itself, the keypad, or a control marked
+        // `data-keypad-enter` (the Log button, the exercise chips). Any
+        // other focused control (Today, a tab, the toast's Undo) gets its
+        // own Enter.
         if (
-          value === '' &&
-          target?.closest('button, a[href]') &&
-          !target.closest('[data-keypad]')
+          target &&
+          target !== document.body &&
+          !target.closest('[data-keypad], [data-keypad-enter]')
         )
           return
         onSubmit?.()
@@ -56,7 +60,7 @@ export function useNumericKeypad({
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [keyboard, press, onSubmit, value])
+  }, [keyboard, press, onSubmit])
 
   return { value, number: Number(value || '0'), press, clear }
 }
