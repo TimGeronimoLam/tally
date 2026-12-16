@@ -161,6 +161,7 @@ export const fr: Messages = {
     undo: (amount, unit, time) =>
       `Annuler la suppression de ${amount} ${unit} à ${time}`,
     deleted: (amount, unit) => `${amount} ${unit} supprimées`,
+    couldNotDelete: 'Suppression impossible. Réessayez.',
     empty: 'Rien enregistré ce jour-là.',
     show: 'Voir les entrées',
   },

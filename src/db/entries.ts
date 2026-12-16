@@ -30,6 +30,22 @@ export async function deleteEntry(id: string): Promise<void> {
   notifyLocalChange()
 }
 
+/** Soft-deletes several entries in one transaction: all or none. */
+export async function deleteEntries(ids: string[]): Promise<void> {
+  if (ids.length === 0) return
+  const deletedAt = Date.now()
+  await db.transaction('rw', db.entries, async () => {
+    for (const id of ids) {
+      await db.entries.update(id, { deletedAt, syncedAt: undefined })
+    }
+  })
+  notifyLocalChange()
+}
+
+/**
+ * Undoes a soft delete locally. Only safe before the delete has synced:
+ * sync keeps the latest `deletedAt`, so a pulled delete wins over this.
+ */
 export async function restoreEntry(id: string): Promise<void> {
   await db.entries.update(id, { deletedAt: undefined, syncedAt: undefined })
   notifyLocalChange()

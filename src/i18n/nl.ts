@@ -159,6 +159,7 @@ export const nl: Messages = {
     undo: (amount, unit, time) =>
       `Verwijderen van ${amount} ${unit} om ${time} ongedaan maken`,
     deleted: (amount, unit) => `${amount} ${unit} verwijderd`,
+    couldNotDelete: 'Verwijderen mislukt. Probeer het opnieuw.',
     empty: 'Niets gelogd op deze dag.',
     show: 'Logs tonen',
   },

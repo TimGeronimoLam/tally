@@ -191,6 +191,7 @@ export const en = {
       `Undo deleting ${amount} ${unit} at ${time}`,
     /** Announced to screen readers after a delete. */
     deleted: (amount: string, unit: string) => `${amount} ${unit} deleted`,
+    couldNotDelete: 'Could not delete. Try again.',
     empty: 'Nothing logged on this day.',
     /** Screen-reader hint on a total that opens its entries. */
     show: 'Show entries',

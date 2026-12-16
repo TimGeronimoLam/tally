@@ -158,6 +158,7 @@ export const it: Messages = {
     undo: (amount, unit, time) =>
       `Annulla l'eliminazione di ${amount} ${unit} delle ${time}`,
     deleted: (amount, unit) => `${amount} ${unit} eliminate`,
+    couldNotDelete: 'Impossibile eliminare. Riprova.',
     empty: 'Niente registrato in questo giorno.',
     show: 'Mostra registrazioni',
   },

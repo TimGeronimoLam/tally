@@ -1,17 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { deleteEntry, restoreEntry } from '../../db/entries.ts'
+import { deleteEntries } from '../../db/entries.ts'
 import type { Entry, Exercise } from '../../db/types.ts'
 import { useT } from '../../i18n/index.ts'
 import { cn } from '../../lib/cn.ts'
 import { formatNumber, formatTime, unitLabel } from '../../lib/format.ts'
 import { haptic } from '../../lib/haptics.ts'
+import { useToast } from '../../lib/toast.ts'
 import { Button, IconButton, ListGroup, Sheet, TrashIcon } from '../ui/index.ts'
 
 export interface DayEntriesSheetProps {
   open: boolean
   /** Heading, e.g. "Today" or "Sun, 12 Oct". */
   title: string
-  /** Live entries to list; deleted ones drop out as the query updates. */
+  /** Live entries to list. */
   entries: Entry[]
   /** Names and units for the entries; include archived exercises. */
   exercises: Exercise[]
@@ -19,9 +20,11 @@ export interface DayEntriesSheetProps {
 }
 
 /**
- * One day's entries, newest first, each with a delete button. Deleting is
- * a soft delete. The row stays in place, struck through, with Undo until
- * the sheet closes: a toast would sit behind the sheet, out of reach.
+ * One day's entries, newest first, each with a delete button. A deleted row
+ * stays in place, struck through, with Undo until the sheet closes (a toast
+ * would sit behind the sheet, out of reach). The deletes are written only
+ * then, in one go: Undo never has to restore an entry whose delete may
+ * already have synced, which a later pull would delete again.
  */
 export function DayEntriesSheet({
   open,
@@ -31,6 +34,7 @@ export function DayEntriesSheet({
   onClose,
 }: DayEntriesSheetProps) {
   const t = useT()
+  const toast = useToast()
   // Deleted while the sheet is open; they keep their row for Undo.
   const [removed, setRemoved] = useState<Entry[]>([])
   const [prevOpen, setPrevOpen] = useState(open)
@@ -38,6 +42,24 @@ export function DayEntriesSheet({
     setPrevOpen(open)
     if (open) setRemoved([])
   }
+  // The ids to delete when the sheet closes (or unmounts while open).
+  const pending = useRef<string[]>([])
+  useEffect(() => {
+    if (open) return
+    const ids = pending.current
+    pending.current = []
+    if (ids.length === 0) return
+    deleteEntries(ids).catch(() => toast({ message: t.entries.couldNotDelete }))
+  }, [open, toast, t])
+  useEffect(
+    () => () => {
+      const ids = pending.current
+      pending.current = []
+      if (ids.length > 0) void deleteEntries(ids).catch(() => {})
+    },
+    [],
+  )
+
   // Focus follows a row's button as it swaps between delete and Undo.
   const focusId = useRef<string | null>(null)
   const list = useRef<HTMLDivElement>(null)
@@ -65,16 +87,16 @@ export function DayEntriesSheet({
     return exercise ? unitLabel(exercise, t) : ''
   }
 
-  async function remove(e: Entry) {
+  function remove(e: Entry) {
     haptic('tap')
     focusId.current = e.id
+    pending.current = [...pending.current, e.id]
     setRemoved((r) => [...r, e])
-    await deleteEntry(e.id)
   }
 
-  async function undo(e: Entry) {
+  function undo(e: Entry) {
     focusId.current = e.id
-    await restoreEntry(e.id)
+    pending.current = pending.current.filter((id) => id !== e.id)
     setRemoved((r) => r.filter((x) => x.id !== e.id))
   }
 
@@ -122,7 +144,7 @@ export function DayEntriesSheet({
                       variant="ghost"
                       size="sm"
                       aria-label={t.entries.undo(amount, label(e), time)}
-                      onClick={() => void undo(e)}
+                      onClick={() => undo(e)}
                       className="mr-1"
                     >
                       {t.log.undo}
@@ -130,7 +152,7 @@ export function DayEntriesSheet({
                   ) : (
                     <IconButton
                       aria-label={t.entries.delete(amount, label(e), time)}
-                      onClick={() => void remove(e)}
+                      onClick={() => remove(e)}
                       className="text-muted"
                     >
                       <TrashIcon size={20} />
