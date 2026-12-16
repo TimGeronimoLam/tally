@@ -36,7 +36,7 @@ export function Keypad({ onKey, disabled, className }: KeypadProps) {
     onKey(key)
   }
   return (
-    <div className={cn('grid grid-cols-3 gap-1.5', className)}>
+    <div data-keypad className={cn('grid grid-cols-3 gap-1.5', className)}>
       {LAYOUT.map((key, i) =>
         key === null ? (
           <div key={`blank-${i}`} aria-hidden="true" />

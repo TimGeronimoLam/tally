@@ -35,10 +35,21 @@ export function useNumericKeypad({
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null
       if (target && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)) return
+      // While a sheet is open, keys belong to it, not the keypad behind it
+      // (wherever focus is: tabbing past a sheet's last control reaches body).
+      if (document.querySelector('[role="dialog"][aria-modal="true"]')) return
       if (/^[0-9]$/.test(e.key)) press(e.key as KeypadKey)
       else if (e.key === 'Backspace') press('delete')
-      else if (e.key === 'Enter') onSubmit?.()
-      else return
+      else if (e.key === 'Enter') {
+        // Enter on a focused button or link activates it, as usual; on a
+        // keypad key (focused by a mouse click) it still logs.
+        if (
+          target?.closest('button, a[href]') &&
+          !target.closest('[data-keypad]')
+        )
+          return
+        onSubmit?.()
+      } else return
       e.preventDefault()
     }
     window.addEventListener('keydown', onKeyDown)
