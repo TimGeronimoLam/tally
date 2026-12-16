@@ -23,7 +23,7 @@ import {
   META_KEYS,
   addExercise,
   archiveExercise,
-  deleteEntry,
+  deleteEntryOrCopy,
   logEntry,
   setMeta,
   updateExercise,
@@ -72,7 +72,7 @@ export function LogPage() {
       message: t.log.logged(formatNumber(n), unitLabel(selected, t)),
       action: {
         label: t.log.undo,
-        onClick: () => void deleteEntry(entry.id),
+        onClick: () => void deleteEntryOrCopy(entry),
       },
     })
     for (const a of await evaluateAchievements()) {

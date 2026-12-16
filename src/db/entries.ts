@@ -31,6 +31,22 @@ export async function deleteEntry(id: string): Promise<void> {
 }
 
 /**
+ * Deletes `entry`, or, when it is already deleted, the live copy an Undo in
+ * the day sheet logged in its place (same exercise, time and amount). For
+ * an Undo that may outlive the entry's id, like the toast after logging.
+ */
+export async function deleteEntryOrCopy(entry: Entry): Promise<void> {
+  const current = await db.entries.get(entry.id)
+  if (current && current.deletedAt == null) return deleteEntry(entry.id)
+  const copy = await db.entries
+    .where('[exerciseId+loggedAt]')
+    .equals([entry.exerciseId, entry.loggedAt])
+    .filter((e) => e.deletedAt == null && e.amount === entry.amount)
+    .first()
+  if (copy) await deleteEntry(copy.id)
+}
+
+/**
  * Undoes a soft delete locally. Only safe before the delete has synced:
  * sync keeps the latest `deletedAt`, so a pulled delete wins over this.
  * To undo a delete that may have synced, log a copy of the entry instead.
