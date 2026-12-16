@@ -217,7 +217,7 @@ export const es: Messages = {
     time: {
       title: (hours) => (hours === 1 ? '1 hora' : `${hours} horas`),
       description: (hours) =>
-        `Registrar ${hours} h de ejercicios por tiempo, como estiramientos`,
+        `Registrar ${hours} h de ejercicios en segundos o minutos`,
       progress: (minutes, hours) =>
         minutes < 60 ? `${minutes} min hasta ahora` : `${hours} h hasta ahora`,
     },

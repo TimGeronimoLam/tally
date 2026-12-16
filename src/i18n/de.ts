@@ -217,7 +217,7 @@ export const de: Messages = {
     time: {
       title: (hours) => (hours === 1 ? '1 Stunde' : `${hours} Stunden`),
       description: (hours) =>
-        `${hours} Std. Übungen auf Zeit loggen, z. B. Dehnen`,
+        `${hours} Std. Übungen in Sekunden oder Minuten loggen`,
       progress: (minutes, hours) =>
         minutes < 60 ? `${minutes} Min. bisher` : `${hours} Std. bisher`,
     },

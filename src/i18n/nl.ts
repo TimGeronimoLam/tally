@@ -216,7 +216,7 @@ export const nl: Messages = {
     time: {
       title: (hours) => (hours === 1 ? '1 uur' : `${hours} uur`),
       description: (hours) =>
-        `Log ${hours} uur aan oefeningen op tijd, zoals stretchen`,
+        `Log ${hours} uur aan oefeningen in seconden of minuten`,
       progress: (minutes, hours) =>
         minutes < 60 ? `${minutes} min tot nu toe` : `${hours} uur tot nu toe`,
     },

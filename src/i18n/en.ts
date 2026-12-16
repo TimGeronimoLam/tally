@@ -252,7 +252,7 @@ export const en = {
     time: {
       title: (hours: number) => (hours === 1 ? '1 hour' : `${hours} hours`),
       description: (hours: number) =>
-        `Log ${hours} h of timed exercises, like stretching`,
+        `Log ${hours} h of exercises timed in seconds or minutes`,
       progress: (minutes: number, hours: string) =>
         minutes < 60 ? `${minutes} min so far` : `${hours} h so far`,
     },
