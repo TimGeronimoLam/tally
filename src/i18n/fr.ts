@@ -163,6 +163,7 @@ export const fr: Messages = {
     deleted: (amount, unit) => `${amount} ${unit} supprimées`,
     couldNotDelete: 'Suppression impossible. Réessayez.',
     couldNotUndo: 'Annulation impossible. Réessayez.',
+    restored: (amount, unit) => `${amount} ${unit} restaurées`,
     empty: 'Rien enregistré ce jour-là.',
     show: 'Voir les entrées',
   },

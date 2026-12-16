@@ -39,12 +39,15 @@ export function DayEntriesSheet({
   // Deleted while the sheet is open; they keep their row for Undo.
   const [removed, setRemoved] = useState<Entry[]>([])
   const [error, setError] = useState<string | null>(null)
+  // What screen readers hear after a delete or an Undo.
+  const [announcement, setAnnouncement] = useState('')
   const [prevOpen, setPrevOpen] = useState(open)
   if (open !== prevOpen) {
     setPrevOpen(open)
     if (open) {
       setRemoved([])
       setError(null)
+      setAnnouncement('')
     }
   }
   // Rows with a write in flight; a second tap on them is ignored.
@@ -89,6 +92,7 @@ export function DayEntriesSheet({
     setRemoved((r) => [...r, e])
     try {
       await deleteEntry(e.id)
+      setAnnouncement(t.entries.deleted(formatNumber(e.amount), label(e)))
     } catch {
       setRemoved((r) => r.filter((x) => x.id !== e.id))
       setError(t.entries.couldNotDelete)
@@ -105,6 +109,7 @@ export function DayEntriesSheet({
       const copy = await logEntry(e.exerciseId, e.amount, e.loggedAt)
       focusId.current = copy.id
       setRemoved((r) => r.filter((x) => x.id !== e.id))
+      setAnnouncement(t.entries.restored(formatNumber(e.amount), label(e)))
     } catch {
       setError(t.entries.couldNotUndo)
     } finally {
@@ -182,11 +187,7 @@ export function DayEntriesSheet({
         </p>
       )}
       <p role="status" aria-live="polite" className="sr-only">
-        {removed.length > 0 &&
-          t.entries.deleted(
-            formatNumber(removed[removed.length - 1].amount),
-            label(removed[removed.length - 1]),
-          )}
+        {announcement}
       </p>
     </Sheet>
   )

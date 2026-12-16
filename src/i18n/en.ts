@@ -193,6 +193,7 @@ export const en = {
     deleted: (amount: string, unit: string) => `${amount} ${unit} deleted`,
     couldNotDelete: 'Could not delete. Try again.',
     couldNotUndo: 'Could not undo. Try again.',
+    restored: (amount: string, unit: string) => `${amount} ${unit} restored`,
     empty: 'Nothing logged on this day.',
     /** Screen-reader hint on a total that opens its entries. */
     show: 'Show entries',

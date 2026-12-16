@@ -150,12 +150,14 @@ export function LogPage() {
             {/* Opens today's entries, where each one can be deleted. */}
             <button
               type="button"
-              disabled={todayEntries.length === 0}
+              // Not `disabled`: the sheet returns focus here on close, even when
+              // its last entry was just deleted.
+              aria-disabled={todayEntries.length === 0}
               aria-haspopup="dialog"
               aria-description={
                 todayEntries.length > 0 ? t.entries.show : undefined
               }
-              onClick={() => setTodayOpen(true)}
+              onClick={() => todayEntries.length > 0 && setTodayOpen(true)}
               className="pressable -mx-2 flex w-[calc(100%+1rem)] items-center justify-between rounded-control px-2 py-1 text-left text-[15px] text-fg"
             >
               <span className="text-muted">{t.log.today}</span>

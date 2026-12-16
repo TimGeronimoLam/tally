@@ -160,6 +160,7 @@ export const pt: Messages = {
     deleted: (amount, unit) => `${amount} ${unit} apagadas`,
     couldNotDelete: 'Não foi possível apagar. Tente novamente.',
     couldNotUndo: 'Não foi possível anular. Tente novamente.',
+    restored: (amount, unit) => `${amount} ${unit} repostas`,
     empty: 'Nada registado neste dia.',
     show: 'Ver registos',
   },

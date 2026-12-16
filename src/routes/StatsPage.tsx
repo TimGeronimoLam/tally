@@ -237,10 +237,12 @@ export function StatsPage() {
         {/* Opens the day's entries, where each one can be deleted. */}
         <button
           type="button"
-          disabled={dayEntries.length === 0}
+          // Not `disabled`: the sheet returns focus here on close, even when
+          // its last entry was just deleted.
+          aria-disabled={dayEntries.length === 0}
           aria-haspopup="dialog"
           aria-description={dayEntries.length > 0 ? t.entries.show : undefined}
-          onClick={() => setDayOpen(true)}
+          onClick={() => dayEntries.length > 0 && setDayOpen(true)}
           className="pressable flex w-full items-center justify-between gap-2 rounded-card bg-surface py-3 pr-2.5 pl-3.5 text-left text-fg"
         >
           <span className="text-sm font-semibold">

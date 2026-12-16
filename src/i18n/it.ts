@@ -160,6 +160,7 @@ export const it: Messages = {
     deleted: (amount, unit) => `${amount} ${unit} eliminate`,
     couldNotDelete: 'Impossibile eliminare. Riprova.',
     couldNotUndo: 'Impossibile annullare. Riprova.',
+    restored: (amount, unit) => `${amount} ${unit} ripristinate`,
     empty: 'Niente registrato in questo giorno.',
     show: 'Mostra registrazioni',
   },

@@ -162,6 +162,7 @@ export const es: Messages = {
     deleted: (amount, unit) => `${amount} ${unit} eliminadas`,
     couldNotDelete: 'No se pudo eliminar. Inténtalo de nuevo.',
     couldNotUndo: 'No se pudo deshacer. Inténtalo de nuevo.',
+    restored: (amount, unit) => `${amount} ${unit} restauradas`,
     empty: 'Nada registrado este día.',
     show: 'Ver registros',
   },

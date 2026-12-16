@@ -162,6 +162,7 @@ export const de: Messages = {
     deleted: (amount, unit) => `${amount} ${unit} gelöscht`,
     couldNotDelete: 'Löschen fehlgeschlagen. Bitte erneut versuchen.',
     couldNotUndo: 'Rückgängig machen fehlgeschlagen. Bitte erneut versuchen.',
+    restored: (amount, unit) => `${amount} ${unit} wiederhergestellt`,
     empty: 'An diesem Tag nichts geloggt.',
     show: 'Einträge anzeigen',
   },

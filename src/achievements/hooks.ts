@@ -74,7 +74,12 @@ export function useAchievements(): AchievementsView {
       unlockedCount: when.size,
       total: ACHIEVEMENTS.length,
       latestId: latest?.id ?? null,
-      loading: entries === undefined || unlocked === undefined,
+      // Until the exercises are in, timed entries would count as reps.
+      loading:
+        entries === undefined ||
+        unlocked === undefined ||
+        exercises === undefined ||
+        archived === undefined,
     }
   }, [t, entries, exercises, archived, unlocked, social])
 }
