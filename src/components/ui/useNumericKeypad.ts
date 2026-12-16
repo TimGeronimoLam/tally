@@ -41,9 +41,11 @@ export function useNumericKeypad({
       if (/^[0-9]$/.test(e.key)) press(e.key as KeypadKey)
       else if (e.key === 'Backspace') press('delete')
       else if (e.key === 'Enter') {
-        // Enter on a focused button or link activates it, as usual; on a
-        // keypad key (focused by a mouse click) it still logs.
+        // With an amount typed, Enter logs it wherever focus is (say, on the
+        // chip just clicked). With none, a focused button or link gets its
+        // own Enter, except the keypad's keys, which a mouse click focuses.
         if (
+          value === '' &&
           target?.closest('button, a[href]') &&
           !target.closest('[data-keypad]')
         )
@@ -54,7 +56,7 @@ export function useNumericKeypad({
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [keyboard, press, onSubmit])
+  }, [keyboard, press, onSubmit, value])
 
   return { value, number: Number(value || '0'), press, clear }
 }
