@@ -33,6 +33,7 @@ export const it: Messages = {
     reps: 'rip.',
     sec: 's',
     min: 'min',
+    m: 'm',
     km: 'km',
     kg: 'kg',
   },

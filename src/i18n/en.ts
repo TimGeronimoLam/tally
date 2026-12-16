@@ -54,6 +54,7 @@ export const en = {
     reps: 'reps',
     sec: 'sec',
     min: 'min',
+    m: 'm',
     km: 'km',
     kg: 'kg',
   } as Record<string, string>,

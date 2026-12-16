@@ -173,6 +173,19 @@ describe('reps and time are kept apart', () => {
     expect(byId('time-10h').title(en)).toBe('10 hours')
   })
 
+  it('distance counts for neither reps nor time', () => {
+    const run = [exercise('swim', 'm')]
+    const c = ctx(
+      [entry('2026-10-01', 1500, 'swim')],
+      '2026-10-12',
+      NO_SOCIAL,
+      run,
+    )
+    expect(c.reps.allTime).toBe(0)
+    expect(c.minutes).toBe(0)
+    expect(c.stats.activeDays).toBe(1)
+  })
+
   it('ignores deleted timed entries', () => {
     const gone = { ...entry('2026-10-01', 120, 'stretch'), deletedAt: 1 }
     expect(minutesLogged([gone], UNITS_KNOWN)).toBe(0)

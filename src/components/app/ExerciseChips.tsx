@@ -41,6 +41,9 @@ export function ExerciseChips({
       <IconButton
         variant="outline"
         aria-label={t.log.addExercise}
+        // Focus returns here after adding an exercise; Enter after typing
+        // an amount should log it, not open another sheet.
+        data-keypad-enter
         onClick={onAdd}
       >
         <PlusIcon size={20} />

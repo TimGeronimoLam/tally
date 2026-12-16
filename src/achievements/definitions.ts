@@ -107,6 +107,11 @@ export function repEntries(
   return live(entries).filter((e) => unit.get(e.exerciseId) === 'reps')
 }
 
+/**
+ * Units that count as time. Distance and weight (m, km, kg) count for
+ * neither reps nor time. Badges read an exercise's current unit, so
+ * changing it reinterprets everything logged before, as Stats does.
+ */
 const MINUTES_PER_UNIT: Record<string, number> = { sec: 1 / 60, min: 1 }
 
 /** Minutes logged on exercises timed in seconds or minutes, rounded down. */

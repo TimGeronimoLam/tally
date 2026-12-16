@@ -46,7 +46,7 @@ export function useNumericKeypad({
       else if (e.key === 'Backspace') press('delete')
       else if (e.key === 'Enter') {
         // Enter logs from the page itself, the keypad, or a control marked
-        // `data-keypad-enter` (the Log button, the selected exercise chip).
+        // `data-keypad-enter` (the Log button, the selected exercise chip, +).
         // Any other focused control (Today, a tab, the toast's Undo) gets
         // its own Enter, and so does every control while nothing is typed.
         const control = target && target !== document.body
