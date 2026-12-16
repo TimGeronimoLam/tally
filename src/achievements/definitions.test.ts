@@ -36,9 +36,16 @@ function ctx(
   entries: Entry[],
   today = '2026-10-12',
   social = { joined: 0, hosted: 0, won: 0 },
-  exercises: Exercise[] = [],
+  exercises: Exercise[] = repExercisesOf(entries),
 ): AchievementContext {
   return achievementContext(entries, exercises, social, today)
+}
+
+/** A reps exercise for every exercise id the entries use. */
+function repExercisesOf(entries: Entry[]): Exercise[] {
+  return [...new Set(entries.map((e) => e.exerciseId))].map((id) =>
+    exercise(id, 'reps'),
+  )
 }
 
 function exercise(id: string, unit: string): Exercise {
@@ -124,20 +131,17 @@ describe('reps and time are kept apart', () => {
   ]
   const c = ctx(mixed, '2026-10-12', NO_SOCIAL, UNITS_KNOWN)
 
-  it('rep milestones count only rep exercises and unknown ones', () => {
-    expect(repEntries(mixed, UNITS_KNOWN).map((e) => e.amount)).toEqual([
-      60, 40,
-    ])
-    expect(byId('reps-100').check(c)).toBe(true)
-    expect(byId('reps-1k').check(c)).toBe(false)
-    expect(byId('reps-1k').progress?.(c, en)).toBe('100 so far')
+  it('rep milestones count only rep exercises, not unknown ones', () => {
+    expect(repEntries(mixed, UNITS_KNOWN).map((e) => e.amount)).toEqual([60])
+    expect(byId('reps-100').check(c)).toBe(false)
+    expect(byId('reps-100').progress?.(c, en)).toBe('60 so far')
     expect(byId('big-day-500').check(c)).toBe(false)
     expect(byId('big-set-100').check(c)).toBe(false)
   })
 
   it('timed exercises still count for streaks and active days', () => {
     expect(c.stats.activeDays).toBe(2)
-    expect(c.reps.activeDays).toBe(2)
+    expect(c.reps.activeDays).toBe(1)
     const onlyStretch = ctx(
       [entry('2026-10-01', 10, 'stretch'), entry('2026-10-02', 10, 'stretch')],
       '2026-10-12',

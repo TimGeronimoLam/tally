@@ -94,8 +94,9 @@ function live(entries: Iterable<Entry>): Entry[] {
 }
 
 /**
- * Entries of exercises counted in reps. An exercise this device does not
- * know counts as reps, as everything did before units were kept apart.
+ * Entries of exercises counted in reps. An entry whose exercise this device
+ * does not have yet (it syncs separately) counts for neither reps nor time:
+ * unlocks are permanent, so guessing wrong could not be taken back.
  */
 export function repEntries(
   entries: Iterable<Entry>,
@@ -103,9 +104,7 @@ export function repEntries(
 ): Entry[] {
   const unit = new Map<string, string>()
   for (const x of exercises) unit.set(x.id, x.unit)
-  return live(entries).filter(
-    (e) => (unit.get(e.exerciseId) ?? 'reps') === 'reps',
-  )
+  return live(entries).filter((e) => unit.get(e.exerciseId) === 'reps')
 }
 
 const MINUTES_PER_UNIT: Record<string, number> = { sec: 1 / 60, min: 1 }
